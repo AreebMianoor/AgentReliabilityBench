@@ -1,0 +1,10 @@
+{"mode": "sync", "stage": "no_change", "old": [["main", 1], ["stable", 1]], "new": [["main", 1], ["stable", 1]], "retired": 0, "foreign_in_index": false}
+{"mode": "sync", "stage": "metadata", "old": [["stable", 1]], "new": [["main", 2], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "sync", "stage": "content", "old": [["stable", 1]], "new": [["main", 3], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "sync", "stage": "insert", "old": [["stable", 1]], "new": [["main", 3], ["new", 1], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "sync", "stage": "filtered", "old": [["stable", 1]], "new": [["main", 3], ["new", 1], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "async", "stage": "no_change", "old": [["main", 1], ["stable", 1]], "new": [["main", 1], ["stable", 1]], "retired": 0, "foreign_in_index": false}
+{"mode": "async", "stage": "metadata", "old": [["stable", 1]], "new": [["main", 2], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "async", "stage": "content", "old": [["stable", 1]], "new": [["main", 3], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "async", "stage": "insert", "old": [["stable", 1]], "new": [["main", 3], ["new", 1], ["stable", 1]], "retired": 1, "foreign_in_index": false}
+{"mode": "async", "stage": "filtered", "old": [["stable", 1]], "new": [["main", 3], ["new", 1], ["stable", 1]], "retired": 1, "foreign_in_index": false}

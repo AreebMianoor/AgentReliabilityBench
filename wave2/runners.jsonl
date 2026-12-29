@@ -1,0 +1,30 @@
+{"framework": "openai", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "openai", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "control", "events": ["start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "before", "events": ["start", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}
+{"framework": "pydantic", "phase": "after", "events": ["start", "attempt", "cleanup", "cancelled", "start", "attempt", "cleanup"], "committed": 1}

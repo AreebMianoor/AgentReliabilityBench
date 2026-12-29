@@ -1,0 +1,80 @@
+diff --git a/libs/langgraph/tests/test_pregel_async.py b/libs/langgraph/tests/test_pregel_async.py
+index 5cc3981..1dcea84 100644
+--- a/libs/langgraph/tests/test_pregel_async.py
++++ b/libs/langgraph/tests/test_pregel_async.py
+@@ -10098,3 +10098,75 @@ async def test_node_error_handler_handles_subgraph_internal_failure_async() -> N
+     assert result["foo"] == "handled_async_subgraph"
+     assert captured["from_node_name"] == "subgraph_node"
+     assert isinstance(captured["from_node_error"], BaseException)
++
++
++@pytest.mark.parametrize("durability", ["sync", "async", "exit"])
++@pytest.mark.parametrize("after_write", [True, False])
++async def test_resume_cancelled_parallel_step(
++    durability: Durability, after_write: bool
++) -> None:
++    """A completed sibling can only be skipped if its pending write survived."""
++    calls: list[str] = []
++    entered = asyncio.Event()
++    release = asyncio.Event()
++    completed = asyncio.Event()
++
++    class State(TypedDict, total=False):
++        fast: bool
++        slow: bool
++
++    async def fast(state: State) -> dict:
++        calls.append("fast")
++        if not after_write:
++            # The external effect has happened, but there is no node result yet.
++            completed.set()
++            await release.wait()
++        return {"fast": True}
++
++    async def slow(state: State) -> dict:
++        calls.append("slow")
++        entered.set()
++        await release.wait()
++        return {"slow": True}
++
++    builder = StateGraph(State)
++    builder.add_node("fast_task", fast)
++    builder.add_node("slow_task", slow)
++    builder.add_node("dispatch", lambda state: state)
++    builder.add_edge(START, "dispatch")
++    builder.add_conditional_edges(
++        "dispatch", lambda state: [Send("fast_task", {}), Send("slow_task", {})]
++    )
++    graph = builder.compile(checkpointer=InMemorySaver())
++    config: RunnableConfig = {"configurable": {"thread_id": "parallel"}}
++
++    async def consume() -> None:
++        async for update in graph.astream(
++            {"fast": False, "slow": False},
++            config,
++            durability=durability,
++            stream_mode="updates",
++        ):
++            if "fast_task" in update:
++                completed.set()
++
++    task = asyncio.create_task(consume())
++    try:
++        await asyncio.wait_for(asyncio.gather(entered.wait(), completed.wait()), 5)
++    finally:
++        task.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await task
++
++    pending = await graph.aget_state(config)
++    assert set(pending.next) == (
++        {"slow_task"} if after_write else {"slow_task", "fast_task"}
++    )
++    release.set()
++    result = await asyncio.wait_for(
++        graph.ainvoke(None, config, durability=durability), 5
++    )
++    assert result == {"fast": True, "slow": True}
++    assert calls.count("fast") == (1 if after_write else 2)
++    assert calls.count("slow") == 2
++    assert (await graph.aget_state(config)).next == ()

@@ -1,0 +1,17 @@
+{"kind": "retry", "reverse": false, "cap": 20, "async_mode": false, "attempts": ["step", "step", "step", "step"], "denied": 0, "status": "returned", "logical": 2}
+{"kind": "retry", "reverse": false, "cap": 20, "async_mode": true, "attempts": ["step", "step", "step", "step"], "denied": 0, "status": "returned", "logical": 2}
+{"kind": "retry", "reverse": false, "cap": 2, "async_mode": false, "attempts": ["step", "step"], "denied": 1, "status": "blocked", "logical": 0}
+{"kind": "retry", "reverse": false, "cap": 2, "async_mode": true, "attempts": ["step", "step"], "denied": 1, "status": "blocked", "logical": 0}
+{"kind": "retry", "reverse": true, "cap": 20, "async_mode": false, "attempts": ["step", "step", "step", "step"], "denied": 0, "status": "returned", "logical": 2}
+{"kind": "retry", "reverse": true, "cap": 20, "async_mode": true, "attempts": ["step", "step", "step", "step"], "denied": 0, "status": "returned", "logical": 2}
+{"kind": "retry", "reverse": true, "cap": 2, "async_mode": false, "attempts": ["step", "step"], "denied": 1, "status": "blocked", "logical": 0}
+{"kind": "retry", "reverse": true, "cap": 2, "async_mode": true, "attempts": ["step", "step"], "denied": 1, "status": "blocked", "logical": 0}
+{"kind": "summary", "reverse": false, "cap": 20, "async_mode": false, "attempts": ["step", "summary", "step", "summary", "step", "summary", "step"], "denied": 0, "status": "returned", "logical": 4}
+{"kind": "summary", "reverse": false, "cap": 20, "async_mode": true, "attempts": ["step", "summary", "step", "summary", "step", "summary", "step"], "denied": 0, "status": "returned", "logical": 4}
+{"kind": "summary", "reverse": false, "cap": 2, "async_mode": false, "attempts": ["step", "summary"], "denied": 1, "status": "blocked", "logical": 1}
+{"kind": "summary", "reverse": false, "cap": 2, "async_mode": true, "attempts": ["step", "summary"], "denied": 1, "status": "blocked", "logical": 1}
+{"kind": "summary", "reverse": true, "cap": 20, "async_mode": false, "attempts": ["step", "summary", "step", "summary", "step", "summary", "step", "summary"], "denied": 0, "status": "returned", "logical": 4}
+{"kind": "summary", "reverse": true, "cap": 20, "async_mode": true, "attempts": ["step", "summary", "step", "summary", "step", "summary", "step", "summary"], "denied": 0, "status": "returned", "logical": 4}
+{"kind": "summary", "reverse": true, "cap": 2, "async_mode": false, "attempts": ["step", "summary"], "denied": 1, "status": "blocked", "logical": 1}
+{"kind": "summary", "reverse": true, "cap": 2, "async_mode": true, "attempts": ["step", "summary"], "denied": 1, "status": "blocked", "logical": 1}
+{"contenders": 64, "admitted": 7, "denied": 57}

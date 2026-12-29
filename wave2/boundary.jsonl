@@ -1,0 +1,30 @@
+{"mode": "sync", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "exit", "barrier": "body", "pending": ["fast", "slow"], "effects": 2}
+{"mode": "exit", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "exit", "barrier": "body", "pending": ["fast", "slow"], "effects": 2}
+{"mode": "exit", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "exit", "barrier": "body", "pending": ["fast", "slow"], "effects": 2}
+{"mode": "exit", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "exit", "barrier": "body", "pending": ["fast", "slow"], "effects": 2}
+{"mode": "exit", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "sync", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "body", "pending": ["slow"], "effects": 1}
+{"mode": "async", "barrier": "update", "pending": ["slow"], "effects": 1}
+{"mode": "exit", "barrier": "body", "pending": ["fast", "slow"], "effects": 2}
+{"mode": "exit", "barrier": "update", "pending": ["slow"], "effects": 1}

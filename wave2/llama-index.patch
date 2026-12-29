@@ -1,0 +1,45 @@
+diff --git a/llama-index-core/llama_index/core/indices/vector_store/base.py b/llama-index-core/llama_index/core/indices/vector_store/base.py
+index da75301..d089c1c 100644
+--- a/llama-index-core/llama_index/core/indices/vector_store/base.py
++++ b/llama-index-core/llama_index/core/indices/vector_store/base.py
+@@ -112,2 +112,9 @@ class VectorStoreIndex(BaseIndex[IndexDict]):
+     def as_retriever(self, **kwargs: Any) -> BaseRetriever:
++        """Build a retriever using the current index node IDs.
++
++        For stores that filter by these IDs, rebuild the retriever after
++        inserting or refreshing documents. A refresh may replace node IDs
++        even when only metadata changes. Reapply the same query filters
++        and retrieval options when rebuilding.
++        """
+         # NOTE: lazy import
+diff --git a/llama-index-core/tests/indices/vector_store/test_retrievers.py b/llama-index-core/tests/indices/vector_store/test_retrievers.py
+index 3115a73..cd492dd 100644
+--- a/llama-index-core/tests/indices/vector_store/test_retrievers.py
++++ b/llama-index-core/tests/indices/vector_store/test_retrievers.py
+@@ -8,2 +8,3 @@ from llama_index.core.indices.vector_store.base import VectorStoreIndex
+ from llama_index.core.vector_stores.simple import SimpleVectorStore
++from llama_index.core.embeddings import MockEmbedding
+ from llama_index.core.schema import (
+@@ -178 +179,22 @@ def test_insert_fetched_nodes_with_nodes_present():
+     assert new_nodes[0].text == "Updated text"
++
++
++def test_rebuild_retriever_after_reference_refresh() -> None:
++    """A rebuilt retriever sees the replacement and the unchanged sibling."""
++    original = Document(id_="source", text="original", metadata={"revision": 1})
++    stable = Document(id_="stable", text="stable", metadata={"revision": 1})
++    index = VectorStoreIndex.from_documents(
++        [original, stable], embed_model=MockEmbedding(embed_dim=8)
++    )
++    before = index.as_retriever(similarity_top_k=10)
++    assert {n.node.ref_doc_id for n in before.retrieve("original")} == {
++        "source",
++        "stable",
++    }
++    replacement = Document(id_="source", text="original", metadata={"revision": 2})
++    assert index.refresh_ref_docs([replacement]) == [True]
++    after = index.as_retriever(similarity_top_k=10)
++    assert {
++        (n.node.ref_doc_id, n.node.metadata["revision"])
++        for n in after.retrieve("original")
++    } == {("source", 2), ("stable", 1)}

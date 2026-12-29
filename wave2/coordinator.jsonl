@@ -1,0 +1,10 @@
+{"late":false,"calls":1,"events":["enter","ack","settling","settled"]}
+{"late":true,"calls":2,"events":["enter","ack","settling","settled","enter","settling","settled"]}
+{"late":false,"calls":1,"events":["enter","ack","settling","settled"]}
+{"late":true,"calls":2,"events":["enter","ack","settling","settled","enter","settling","settled"]}
+{"late":false,"calls":1,"events":["enter","ack","settling","settled"]}
+{"late":true,"calls":2,"events":["enter","ack","settling","settled","enter","settling","settled"]}
+{"late":false,"calls":1,"events":["enter","ack","settling","settled"]}
+{"late":true,"calls":2,"events":["enter","ack","settling","settled","enter","settling","settled"]}
+{"late":false,"calls":1,"events":["enter","ack","settling","settled"]}
+{"late":true,"calls":2,"events":["enter","ack","settling","settled","enter","settling","settled"]}

@@ -4,7 +4,13 @@
 
 A reproducible cancellation study across OpenClaw and LangGraph. The first release contains 12 cases, five independent process runs per case and 60 raw traces. All tool effects are synthetic. The two harnesses test different boundaries, so there is no combined framework score.
 
-## Results
+## Follow-up study
+
+[Read the second study](wave2/README.md) for upstream test patches, live isolated gateway traces, attempt accounting and coverage of OpenAI Agents SDK, Pydantic AI and OpenCode.
+
+**Clarification on replay.** The first study cancels when a tool records its effect. The graph may still be processing its result. In the [paired follow-up](wave2/boundary.jsonl), waiting for the emitted tool update reduced exit-mode replay from 5/5 to 0/5. An effect and a saved graph result are separate events.
+
+## First study results
 
 | OpenClaw 2026.12.21 | Second handler entered | First tool finished after scheduler result |
 |---|---:|---:|
@@ -20,7 +26,7 @@ The connected wrapper rejected B with AbortError. The disconnected case is a del
 
 For [OpenClaw #234224](https://github.com/openclaw/openclaw/issues/234224), the harness explicitly retains a prepared generation without a live plugin registry. It remains referenced at cleanup and clears on explicit release in the runner's finally block. This tests reference lifetime only. A plugin reload stall or leaked production lease would require independent gateway instrumentation.
 
-| LangGraph 1.3.6 | Unanswered calls after cancellation | Fresh turn rejected | Resume then new turn succeeded | Completed fast tool replayed on resume |
+| LangGraph 1.3.6 | Unanswered calls after cancellation | Fresh turn rejected | Resume then new turn succeeded | Fast effect repeated on resume |
 |---|---|---:|---:|---:|
 | sync | slow | 5/5 | 5/5 | 0/5 |
 | async | slow | 5/5 | 5/5 | 0/5 |
