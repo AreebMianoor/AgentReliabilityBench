@@ -1,0 +1,3 @@
+{"retries": 0, "hits": ["primary", "backup"]}
+{"retries": 1, "hits": ["primary", "primary", "backup"]}
+{"retries": 2, "hits": ["primary", "primary", "primary", "backup"]}

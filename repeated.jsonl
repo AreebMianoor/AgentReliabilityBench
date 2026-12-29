@@ -1,0 +1,45 @@
+{"mode": "sync", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "sync", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "sync", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "async", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "async", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "async", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "exit", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "exit", "path": "fresh", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "exit", "path": "resume", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "ok", "log": ["fast", "slow", "cancel", "fast", "slow", "commit"]}
+{"mode": "sync", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "sync", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "sync", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "async", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "async", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "async", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "exit", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "exit", "path": "fresh", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "exit", "path": "resume", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "ok", "log": ["fast", "slow", "cancel", "fast", "slow", "commit"]}
+{"mode": "sync", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "sync", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "sync", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "async", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "async", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "async", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "exit", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "exit", "path": "fresh", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "exit", "path": "resume", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "ok", "log": ["fast", "slow", "cancel", "fast", "slow", "commit"]}
+{"mode": "sync", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "sync", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "sync", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "async", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "async", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "async", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "exit", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "exit", "path": "fresh", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "exit", "path": "resume", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "ok", "log": ["fast", "slow", "cancel", "fast", "slow", "commit"]}
+{"mode": "sync", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "sync", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "sync", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "async", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "async", "path": "fresh", "missing": ["slow"], "next": ["tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "async", "path": "resume", "missing": ["slow"], "next": ["tools"], "status": "ok", "log": ["fast", "slow", "cancel", "slow", "commit"]}
+{"mode": "exit", "path": "control", "missing": [], "next": [], "status": "ok", "log": ["fast", "slow", "commit"]}
+{"mode": "exit", "path": "fresh", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "invalid_history", "log": ["fast", "slow", "cancel"]}
+{"mode": "exit", "path": "resume", "missing": ["fast", "slow"], "next": ["tools", "tools"], "status": "ok", "log": ["fast", "slow", "cancel", "fast", "slow", "commit"]}

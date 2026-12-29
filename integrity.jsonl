@@ -1,0 +1,13 @@
+{"initial": [["source", "original", 1]]}
+{"changed": [true], "existing": [], "rebuilt": [["source", "original", 2]]}
+{"changed": [true], "existing": [], "rebuilt": [["source", "revised", 3]]}
+{"changed": [false], "existing": [], "rebuilt": [["source", "revised", 3]]}
+{"completed": 0, "keep": 1, "cut": 3, "missing_before": ["0", "1"], "missing_after": ["0", "1"], "orphan_replies": []}
+{"completed": 0, "keep": 2, "cut": 2, "missing_before": ["0", "1"], "missing_after": ["0", "1"], "orphan_replies": []}
+{"completed": 0, "keep": 3, "cut": 1, "missing_before": ["0", "1"], "missing_after": ["0", "1"], "orphan_replies": []}
+{"completed": 1, "keep": 1, "cut": 3, "missing_before": ["1"], "missing_after": ["1"], "orphan_replies": []}
+{"completed": 1, "keep": 2, "cut": 3, "missing_before": ["1"], "missing_after": ["1"], "orphan_replies": []}
+{"completed": 1, "keep": 3, "cut": 2, "missing_before": ["1"], "missing_after": ["1"], "orphan_replies": []}
+{"completed": 2, "keep": 1, "cut": 3, "missing_before": [], "missing_after": [], "orphan_replies": []}
+{"completed": 2, "keep": 2, "cut": 3, "missing_before": [], "missing_after": [], "orphan_replies": []}
+{"completed": 2, "keep": 3, "cut": 3, "missing_before": [], "missing_after": [], "orphan_replies": []}
