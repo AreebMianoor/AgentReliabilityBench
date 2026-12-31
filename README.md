@@ -1,10 +1,10 @@
 # AgentReliabilityBench
 
-## Agent Recovery Conformance · v0.5.0 candidate
+## Agent Recovery Conformance · v0.5.0
 
 After a cancelled tool cleaned up, a worker it had already dispatched could still write. Both SDKs propagated cancellation. In all 10 forced handoffs with a unique key alone, the obsolete worker created the only receipt. Checking ownership inside the transaction rejected every stale attempt.
 
-[Run the adapters](conformance/README.md) · [Inspect 140 trials](conformance/live.jsonl) · [Compare OpenCode transport deadlines](transport/README.md)
+[Interactive study](https://areebmianoor.github.io/AgentReliabilityBench/) · [Run the adapters](conformance/README.md) · [Inspect 140 trials](conformance/live.jsonl) · [Compare OpenCode transport deadlines](transport/README.md)
 
 ## [Exactly Once, Wrong Worker](research/exactly-once-wrong-worker.md)
 
@@ -116,3 +116,9 @@ These are separate exploratory probes outside the 60 cancellation trials. Run ea
 | [integrity.py](integrity.py) · [data](integrity.jsonl) | A pre-existing LlamaIndex retriever returned no evidence after metadata refresh. A rebuilt retriever returned the updated revision. | Single in-memory document, mock embedding, default retriever settings |
 
 These results identify regression-test candidates. They do not establish behavior under every backend or version.
+
+## Reproduction and citation
+
+[Run an independent reproduction](REPRODUCE.md) · [Cite this version](CITATION.cff) · [License](LICENSE)
+
+The MIT license covers original project code, documentation and synthetic fixtures. Upstream context in patches and third-party dependencies retain their respective licenses. No endorsement by the projects under test is implied.

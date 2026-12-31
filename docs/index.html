@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentReliabilityBench — Areeb Mianoor</title>
+<meta name="description" content="Reproducible experiments in agent cancellation, worker ownership and voice delivery. Explore the traces and rerun the tests.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#142c28;font:17px/1.56 system-ui,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,nav,footer,.flex{display:flex;gap:1.3rem;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{padding:24px 0}header{border-bottom:1px solid #abb9ad}a{color:#075e4b;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#973818}nav,footer{font-size:15px}.brand{font-weight:740;letter-spacing:-.045em;font-size:21px}section{padding:clamp(38px,6vw,85px) 0;border-bottom:1px solid #abb9ad}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}h1,h2,h3,p{margin:0 0 1.2rem}h1,h2{font:normal clamp(45px,5.5vw,78px)/1.02 Georgia,serif;letter-spacing:-.048em}h2{font-size:clamp(34px,4vw,54px)}h3{font-size:21px}small,.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}.tag{color:#176753}.button{display:inline-block;background:#135747;color:white;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:600}.button:hover{color:white;background:#0b392f}article{padding:clamp(18px,3vw,38px);background:#102f2b;color:#fff;border-radius:12px}article small{color:#b2d4c6}fieldset{margin:18px 0;padding:0;border:0;display:flex;gap:6px;flex-wrap:wrap}legend{margin-bottom:10px;font-size:14px}button{font:inherit;font-size:14px;border:1px solid #85ada2;padding:9px;color:#e2f0ea;background:transparent;cursor:pointer;border-radius:4px}button[aria-pressed=true]{background:#d6f695;color:#152e29;border-color:#d6f695}ol{padding-left:24px}li{padding:9px 0;border-top:1px solid #42605b}li::marker{font-family:monospace;color:#b4d0c8}output{display:block;font-weight:650;color:#ffb69b}output.good{color:#d6f695}.note{font-size:14px;color:#4a605a}audio{display:block;width:100%;margin:8px 0 20px}figure{margin:0}strong{font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:28px 0}.pair div{padding:18px 0;border-top:2px solid #176753}.num{font:normal 52px Georgia;display:block}.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}a:focus-visible,button:focus-visible{outline:3px solid #da7029;outline-offset:4px}@media(max-width:780px){.grid{grid-template-columns:1fr;gap:30px}nav{gap:15px}.pair{gap:14px}.links{gap:13px}header{gap:10px}.brand{font-size:19px}article{min-width:0}body{font-size:16px}}
+</style>
+<header><span class="brand">AgentReliabilityBench</span><nav><a href="#voice">Voice</a><a href="#research">Research</a><a href="#rerun">Reproduce</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub ↗</a></nav></header>
+<main>
+<section class="grid">
+<div><p class="tag">Areeb Mianoor / Agent recovery · v0.5.0</p>
+<h1>One order.<br>Wrong worker.</h1>
+<p>The first worker lost ownership. Its tool cleaned up. A separate process still had the order and wrote it after reassignment. The replacement saw a valid receipt.</p>
+<p>Counting orders alone would have passed the test.</p>
+<div class="links"><a class="button" href="#rerun">Run the experiment</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/conformance/live.jsonl">Inspect raw traces ↗</a></div></div>
+<article><small>In-flight handoff · controlled replay</small>
+<fieldset><legend>Compare destination policies</legend><button type="button" aria-pressed="true">Unique key</button><button type="button" aria-pressed="false">Unique key + owner check</button></fieldset>
+<ol><li>Worker 1 dispatches the order.</li><li>The caller cancels. The tool cleans up.</li><li>Ownership moves to worker 2.</li><li id="old">Worker 1 writes the order.</li><li id="new">Worker 2 reuses its receipt.</li></ol>
+<output aria-live="polite">1 order · worker 1 wrote after losing ownership</output>
+</article></section>
+<section class="grid"><div><p class="tag">OpenAI Agents SDK × Pydantic AI</p><h2>What survived cancellation?</h2><p>The SDKs propagated cancellation in both cases. The destination decided whether the old worker could still write.</p><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/conformance/README.md">Read the methods and limits ↗</a></div>
+<div><div class="pair"><div><small>Unique key</small><span class="num">10/10</span>stale writes</div><div><small>With owner check</small><span class="num">0/10</span>stale writes</div></div>
+<p>In a separate comparison, recovering from a confirmed receipt used 40 scripted model calls across 20 trials. Repeating the full request used 60.</p><p class="note">140 trials in total. Two worker processes on one host, SQLite, scripted model responses and forced timing. Call counts do not measure billing or production failure rates.</p></div></section>
+<section id="voice" class="grid"><div><p class="tag">Pipecat / Receiver audio</p><h2>Hear the extra 960 ms.</h2><p>A simulated disconnect repeated the first phrase in five of five baseline trials. The proposed patch surfaced a recoverable error and avoided the repeat in all five. The following answer arrived once in both versions.</p><a href="https://github.com/pipecat-ai/pipecat/pull/7754">Review the proposed patch ↗</a></div>
+<div><figure><figcaption>Before · first phrase repeated</figcaption><audio controls preload="none" aria-label="Before patch" src="before-partial.wav"></audio></figure><figure><figcaption>After · first phrase delivered once</figcaption><audio controls preload="none" aria-label="After patch" src="patched-partial.wav"></audio></figure><p class="note">Synthetic speech recorded over TCP loopback. <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/DELIVERY.md">View all six scenarios</a></p></div></section>
+<section id="research"><p class="tag">Field reports</p><div class="pair"><div><h3><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/research/exactly-once-wrong-worker.md">Exactly Once, Wrong Worker ↗</a></h3>Two histories lead to the same row. Only one worker had permission to write when it did.</div><div><h3><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/research/when-an-agent-stops-waiting.md">What Happens When an AI Agent Stops Waiting? ↗</a></h3>A tool finished 17.638 seconds after its runner returned. What could the caller safely retry?</div></div>
+<a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/transport/README.md">OpenCode study · When a shorter timeout cuts off a successful answer ↗</a></section>
+<section id="rerun" class="grid"><div><h2>Can you reproduce it?</h2><p>Run the same cases on your machine. Then remove the ownership check in a temporary copy. The verifier should reject the result.</p></div><div class="links"><a class="button" href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/REPRODUCE.md">Reproduction guide</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/issues/new?template=reproduction.md">Report a result ↗</a></div></section>
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/CITATION.cff">Cite this work</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/releases/tag/v0.5.0">Release notes</a></footer>
+<script>
+const buttons = document.querySelectorAll("button")
+buttons.forEach((button,index)=>button.addEventListener("click",()=>{
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(index===i)))
+  document.querySelector("#old").textContent=index?"The destination rejects worker 1.":"Worker 1 writes the order."
+  document.querySelector("#new").textContent=index?"Worker 2 writes the order.":"Worker 2 reuses its receipt."
+  const result=document.querySelector("output")
+  result.classList.toggle("good",Boolean(index))
+  result.textContent=index?"1 order · current owner wrote it":"1 order · worker 1 wrote after losing ownership"
+}))
+</script>
+</html>

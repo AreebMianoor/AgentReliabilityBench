@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the version you ran and include the scenario and runtime versions."
+type: software
+title: "AgentReliabilityBench: Agent Recovery Conformance"
+authors:
+  - family-names: Mianoor
+    given-names: Areeb
+    website: https://github.com/AreebMianoor
+version: 0.5.0
+date-released: 2026-12-31
+repository-code: https://github.com/AreebMianoor/AgentReliabilityBench
+url: https://github.com/AreebMianoor/AgentReliabilityBench/releases/tag/v0.5.0
+license: MIT
+keywords:
+  - agent reliability
+  - distributed execution
+  - fault injection
+  - idempotency
