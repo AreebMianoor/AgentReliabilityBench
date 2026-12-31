@@ -198,6 +198,15 @@ async def trial(case, version, repeat):
 
 
 async def main():
+    if not __debug__:
+        raise SystemExit("Run without -O")
+    if (
+        len(sys.argv) != 3
+        or sys.argv[1] not in ("before", "patched")
+        or not sys.argv[2].isdecimal()
+        or int(sys.argv[2]) < 1
+    ):
+        raise SystemExit("Usage: delivery.py {before|patched} POSITIVE_REPEAT_COUNT")
     version = sys.argv[1]
     for repeat in range(int(sys.argv[2])):
         for case in ("normal", "before", "partial", "interrupt", "combined", "silence"):

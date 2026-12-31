@@ -1,6 +1,6 @@
 # Repeated speech and stale workers
 
-Research branch. Run `python3 verify_delivery.py` from the repository root to check the saved results offline. The two experiments have different denominators. No shared reliability score is implied.
+Companion to [Exactly Once, Wrong Worker](research/exactly-once-wrong-worker.md). Run `python3 verify_delivery.py` from the repository root to check the saved results offline. The two experiments have different denominators. No shared reliability score is implied.
 
 ## Pipecat delivery
 
@@ -37,4 +37,4 @@ All cases with an uncommitted crash and all controls produced one effect. The co
 
 Use a non-root Linux account and CPython 3.12. Install pgserver==0.1.4 and psycopg[binary]==3.3.11 into a clean virtual environment. Run `python workers/workers.py > /tmp/worker-results.jsonl` and compare with workers/workers.jsonl. The script creates a disposable PostgreSQL 16.2 cluster under a private temporary directory, restricts the local socket to the owner, disables TCP and stops its own cluster on exit. No existing DSN is needed.
 
-Both full suites reproduced identical JSONL on a second execution. AI-assisted implementation and verification. Independent review pending.
+A separate lock contention probe checks that a second session cannot acquire the lease row during a protected write. This probe is outside the 125 trial records. Both full suites reproduced identical JSONL on a second execution. AI-assisted implementation and verification.

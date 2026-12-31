@@ -61,7 +61,16 @@ def database():
             pg("pg_ctl", "-D", data, "-m", "fast", "-w", "stop")
 
 
-def attempt(dsn, policy, epoch, gate=None, crash=None, tenant="shop", payload="blue"):
+def attempt(
+    dsn,
+    policy,
+    epoch,
+    gate=None,
+    crash=None,
+    tenant="shop",
+    payload="blue",
+    on_locked=None,
+):
     # A lease read is only a snapshot. A fence holds the ownership row until commit.
     with psycopg.connect(dsn, autocommit=True) as db:
         if policy == "check":
@@ -81,6 +90,8 @@ def attempt(dsn, policy, epoch, gate=None, crash=None, tenant="shop", payload="b
                 ).fetchone()[0]
                 if epoch != current:
                     return "stale", None
+                if on_locked is not None:
+                    on_locked()
             row = db.execute(
                 "INSERT INTO orders(tenant, operation, payload, epoch) VALUES (%s,'order-7',%s,%s) "
                 "ON CONFLICT DO NOTHING RETURNING id",
@@ -174,16 +185,47 @@ def run(db, dsn, pool, manager, case, policy, rep):
     )
 
 
+def check_handoff_lock(db, dsn):
+    """Try to take the same row from a second session during the protected write."""
+    reset(db, "both")
+    blocked = []
+
+    def contend():
+        try:
+            with db.transaction():
+                db.execute(
+                    "SELECT epoch FROM leases WHERE tenant='shop' FOR UPDATE NOWAIT"
+                )
+        except psycopg.errors.LockNotAvailable:
+            blocked.append(True)
+
+    result = attempt(dsn, "both", 1, on_locked=contend)
+    assert result == ("created", 1) and blocked == [True]
+    db.execute("UPDATE leases SET epoch=2 WHERE tenant='shop'")
+    assert attempt(dsn, "both", 1) == ("stale", None)
+    assert attempt(dsn, "both", 2) == ("reused", 1)
+    assert db.execute("SELECT epoch FROM orders").fetchall() == [(1,)]
+
+
 def main():
     if not __debug__:
         raise SystemExit("Use normal Python mode")
+    # Never inherit libpq service files, host overrides, or client options.
+    for name in list(os.environ):
+        if name.startswith("PG"):
+            del os.environ[name]
     with database() as dsn, psycopg.connect(dsn, autocommit=True) as db:
+        assert db.execute("SELECT inet_server_addr() IS NULL").fetchone()[0]
+        assert db.execute("SHOW data_directory").fetchone()[0] == str(
+            Path(db.info.host) / "pg"
+        )
         assert db.execute("SHOW listen_addresses").fetchone()[0] == ""
         db.execute("CREATE TABLE leases(tenant TEXT PRIMARY KEY, epoch INT NOT NULL)")
         db.execute("INSERT INTO leases VALUES ('shop',1),('other',1)")
         db.execute(
             "CREATE TABLE orders(id SERIAL PRIMARY KEY, tenant TEXT NOT NULL, operation TEXT NOT NULL, payload TEXT NOT NULL, epoch INT NOT NULL)"
         )
+        check_handoff_lock(db, dsn)
         with CTX.Manager() as manager, ProcessPoolExecutor(N, mp_context=CTX) as pool:
             for case in CASES:
                 for policy in POLICIES:

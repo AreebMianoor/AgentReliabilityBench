@@ -1,12 +1,20 @@
 # AgentReliabilityBench
 
-**When an agent times out, what is safe to repeat?**
+## [Exactly Once, Wrong Worker](research/exactly-once-wrong-worker.md)
+
+Two workers, one order, one receipt. Did the worker still own the job when the database accepted the write? In five forced handoffs, a unique key prevented duplicates every time while the old worker created every order. Checking ownership under lock and enforcing uniqueness together let only the replacement write.
+
+A separate Pipecat study captured 960 ms of repeated speech after a disconnect. The next turn sounded correct on both revisions.
+
+[Study design and results](DELIVERY.md) · [Before](voice/before-partial.wav) · [After](voice/patched-partial.wav) · [Verify 185 trials and 12 recordings](verify_delivery.py)
+
+## When an agent times out, what is safe to repeat?
 
 In one isolated gateway run, a tool finished **17.638 seconds after the runner returned**. In a separate graph experiment, moving cancellation from the first recorded effect to the first emitted update changed replay from **5/5 to 0/5** in exit mode.
 
 [**Read the field report →**](research/when-an-agent-stops-waiting.md) · [Study design and replays](wave2/README.md) · [Upstream contributions](UPSTREAM.md) · [Author](https://github.com/AreebMianoor)
 
-## New study · [The retry that finished first](recovery/README.md)
+## Recovery · [The retry that finished first](recovery/README.md)
 
 A worker dies. A lookup returns no order. Recovery creates one and saves a receipt. Then the original request commits a second order. In **90 controlled trials**, all 20 duplicate outcomes left the caller with a valid receipt. The destination was the only place the duplicate was visible.
 
