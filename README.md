@@ -12,6 +12,12 @@ A worker dies. A lookup returns no order. Recovery creates one and saves a recei
 
 [Compare three recovery policies](recovery/README.md) · [Inspect the 90 traces](recovery/trials.jsonl) · [Explore ten event orderings](recovery/interleavings.py)
 
+## OpenAI Agents SDK · [One approval, zero or two orders](approved-recovery/README.md)
+
+Replay one approved RunState after a worker exits. Nine offline cases show how an early claim can lose an order and an unprotected retry can duplicate it. The regression test checks committed rows independently of the model’s response.
+
+[Run the example](approved-recovery/replay.py) · [Regression test](approved-recovery/test_replay.py) · [Observed results](approved-recovery/observed.txt)
+
 ## Framework experiments
 
 | Question | What the experiment found | Records | Inspect |
