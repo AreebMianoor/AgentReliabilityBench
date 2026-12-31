@@ -1,0 +1,12 @@
+{"name":"connect","plan":[],"result":"connect-timeout","elapsed":40,"sends":0,"observed":[]}
+{"name":"no-frame","plan":[],"result":"idle-timeout","elapsed":100,"sends":1,"observed":[]}
+{"name":"ack-only","plan":[[30,"ack"]],"result":"idle-timeout","elapsed":130,"sends":1,"observed":["ack"]}
+{"name":"partial","plan":[[30,"ack"],[80,"text"]],"result":"idle-timeout","elapsed":180,"sends":1,"observed":["ack","text"]}
+{"name":"heartbeats","plan":[[30,"ack"],[110,"ping"],[190,"ping"],[270,"ping"]],"result":"idle-timeout","elapsed":370,"sends":1,"observed":["ack","ping","ping","ping"]}
+{"name":"slow-success","plan":[[30,"ack"],[110,"ping"],[190,"text"],[250,"done"]],"result":"ok","elapsed":250,"sends":1,"observed":["ack","ping","text","done"]}
+{"name":"normal","plan":[[20,"ack"],[40,"text"],[50,"done"]],"result":"ok","elapsed":50,"sends":1,"observed":["ack","text","done"]}
+{"name":"ack-stall","plan":[[30,"ack"],[131,"text"]],"result":"idle-timeout","elapsed":130,"sends":1,"observed":["ack"]}
+{"name":"mid-stall","plan":[[30,"ack"],[80,"text"],[181,"done"]],"result":"idle-timeout","elapsed":180,"sends":1,"observed":["ack","text"]}
+{"name":"tool","plan":[[30,"ack"],[80,"tool"],[160,"done"]],"result":"ok","elapsed":160,"sends":1,"observed":["ack","tool","done"]}
+{"name":"heartbeat-after-text","plan":[[20,"text"],[100,"ping"],[180,"ping"]],"result":"idle-timeout","elapsed":280,"sends":1,"observed":["text","ping","ping"]}
+{"name":"late","plan":[[101,"done"]],"result":"idle-timeout","elapsed":100,"sends":1,"observed":[]}
