@@ -1,14 +1,42 @@
 # AgentReliabilityBench
 
-**What happens to a tool call when the caller stops waiting?**
+**When an agent times out, what is safe to repeat?**
 
-A reproducible cancellation study across OpenClaw and LangGraph. The first release contains 12 cases, five independent process runs per case and 60 raw traces. All tool effects are synthetic. The two harnesses test different boundaries, so there is no combined framework score.
+In one isolated gateway run, a tool finished **17.638 seconds after the runner returned**. In a separate graph experiment, moving cancellation from the first recorded effect to the first emitted update changed replay from **5/5 to 0/5** in exit mode.
 
-## Follow-up study
+[**Read the field report →**](research/when-an-agent-stops-waiting.md) · [Study design and replays](wave2/README.md) · [Upstream contributions](UPSTREAM.md) · [Author](https://github.com/AreebMianoor)
 
-[Read the second study](wave2/README.md) for upstream test patches, live isolated gateway traces, attempt accounting and coverage of OpenAI Agents SDK, Pydantic AI and OpenCode.
+## Start with a failure
 
-**Clarification on replay.** The first study cancels when a tool records its effect. The graph may still be processing its result. In the [paired follow-up](wave2/boundary.jsonl), waiting for the emitted tool update reduced exit-mode replay from 5/5 to 0/5. An effect and a saved graph result are separate events.
+| Question | What the experiment found | Records | Inspect |
+|---|---|---:|---|
+| Can a timed-out tool dispatch more work? | A connected abort guard blocked the second handler in all five forced attempts. | 15 | [OpenClaw scheduler](probe.mjs) · [data](claw.jsonl) |
+| When does a handler finish? | Both timed-out tools outlived runner return. One outlived the drain check. | 3 | [OpenClaw gateway](wave2/gateway.py) · [data](wave2/gateway.jsonl) |
+| Can a thread continue? | A strict model rejected all 15 fresh turns after cancellation. Resuming first recovered all 15 paired cases. | 45 | [LangGraph](graph.py) · [data](repeated.jsonl) |
+| Can recovery repeat an effect? | Changing the cancellation barrier changed replay in exit mode. | 30 | [LangGraph barriers](wave2/boundary.py) · [data](wave2/boundary.jsonl) |
+| Who initiated the second attempt? | Explicit caller retries after an effect made two attempts against one operation key. | 30 | [OpenAI Agents SDK and Pydantic AI](wave2/runners.py) · [data](wave2/runners.jsonl) |
+| Does acknowledgement imply idle? | A new wake during cleanup ran after settlement in all five late-wake cases. | 10 | [OpenCode](wave2/coordinator.ts) · [data](wave2/coordinator.jsonl) |
+| How much work is a step? | Two logical steps took six attempts with two failures per step. | 6 | [LangChain](cost.py) · [data](cost.jsonl) |
+| Can a shared cap hold under contention? | Seven admissions and 57 denials in one process. | 17 | [Attempt gate](wave2/budget.py) · [data](wave2/budget.jsonl) |
+| How many HTTP requests reach fallback? | Zero to two retries yielded two to four requests including fallback. | 3 | [LiteLLM](router.py) · [data](router.jsonl) |
+| What survives a history cut or refresh? | All nine partitions preserved pending IDs. A separate retriever lost its only source. | 13 | [Deep Agents and LlamaIndex](integrity.py) · [data](integrity.jsonl) |
+| Can retrieval look healthy with missing evidence? | The stable sibling remained visible while a refreshed source disappeared. | 10 | [LlamaIndex](wave2/membership.py) · [data](wave2/membership.jsonl) |
+
+**182 JSONL records across 11 datasets and nine projects.** Records include controls, repeated trials, individual stages and a concurrency summary. They have different denominators. The archive supports comparisons within a fixture. It cannot rank frameworks or estimate production failure rates.
+
+## Check the evidence
+
+From a checkout, run the offline audit with Python 3.12. It reads the committed records, checks coverage and tests key event orderings without installing the frameworks.
+
+```sh
+python3 audit.py
+```
+
+To generate new observations, use the [original setup](#reproduce) and [follow-up instructions](wave2/README.md). The gateway needs its own opt-in run. Keep new traces separate from the published observations. Exact timings vary.
+
+## Suggest a counterexample
+
+Open an [issue](https://github.com/AreebMianoor/AgentReliabilityBench/issues) with the pinned revision, smallest synthetic fixture, event that triggers cancellation, expected outcome and observed event sequence. Include a control. Remove credentials, real prompts, customer data and local paths.
 
 ## First study results
 
@@ -22,7 +50,7 @@ A reproducible cancellation study across OpenClaw and LangGraph. The first relea
 
 The harness exposes the packaged scheduler function through a Node load hook. It supplies a fake isolated runner and a mock cleanup callback. A first tool ignores cancellation until 40 ms after the one-second deadline fires. The runner then attempts B through the packaged abort wrapper. Events use elapsed milliseconds. The introduced delay is a test condition. It does not measure typical shutdown latency.
 
-The connected wrapper rejected B with AbortError. The disconnected case is a deliberate positive control. This leaves the original gateway incident unresolved. Signal propagation through the full runner, registered-run drain status and overlapping retry admission remain untested.
+The connected wrapper rejected B with AbortError. The disconnected case is a deliberate positive control. This leaves the original gateway incident unresolved. The [follow-up gateway experiment](wave2/README.md) covers drain timing. Overlapping retry admission remains untested.
 
 For [OpenClaw #234224](https://github.com/openclaw/openclaw/issues/234224), the harness explicitly retains a prepared generation without a live plugin registry. It remains referenced at cleanup and clears on explicit release in the runner's finally block. This tests reference lifetime only. A plugin reload stall or leaked production lease would require independent gateway instrumentation.
 
