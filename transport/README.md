@@ -4,8 +4,10 @@
 
 With Bun 1.4.4 and Effect 4.1.0, supply a trusted OpenCode checkout with the pinned revision available and dependencies installed from its lockfile. From the benchmark root run:
 
-    TYPECHECK=1 sh transport/run.sh /path/to/opencode
-    python3 transport/compare.py
+    TYPECHECK=1 sh transport/run.sh /path/to/opencode > fresh.jsonl
+    python3 transport/compare.py fresh.jsonl
+
+The comparison validates all 12 fresh records against the archived records and the inactivity rule before replay. Omitting the path replays archived records only. A ping here is synthetic application data, not a WebSocket control frame.
 
 The script extracts source to a temporary directory and uses installed dependencies from the checkout. The pool has 40 virtual ms to connect and 100 ms of frame inactivity. Each scenario gets a fresh pool. A zero-time clock adjustment drains queued work after injection. Advancing immediately produced artificial delays in early experiments. Five consecutive runs produced identical [records](observed.jsonl). All times are virtual. The test asserts classification, elapsed time, send count and observed frames.
 

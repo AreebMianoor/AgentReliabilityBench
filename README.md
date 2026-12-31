@@ -1,6 +1,6 @@
 # AgentReliabilityBench
 
-## Agent Recovery Conformance · v0.5.0
+## Agent Recovery Conformance · v0.5.1
 
 After a cancelled tool cleaned up, a worker it had already dispatched could still write. Both SDKs propagated cancellation. In all 10 forced handoffs with a unique key alone, the obsolete worker created the only receipt. Checking ownership inside the transaction rejected every stale attempt.
 

@@ -4,7 +4,7 @@ Can both workers appear to succeed while the only durable row came from an obsol
 
 ## Quick check of the archive
 
-From a clean checkout of v0.5.0 on Linux with Python 3.12, run:
+From a clean checkout of v0.5.1 on Linux with Python 3.12, run:
 
 ```sh
 python3.12 -m unittest discover -s conformance -v
@@ -17,7 +17,7 @@ These commands inspect recorded evidence only. To rerun the SDKs, use a fresh di
 ## Fresh execution
 
 ```sh
-git clone --branch v0.5.0 --depth 1 https://github.com/AreebMianoor/AgentReliabilityBench.git arb-repro
+git clone --branch v0.5.1 --depth 1 https://github.com/AreebMianoor/AgentReliabilityBench.git arb-repro
 cd arb-repro
 git rev-parse HEAD
 python3.12 -m venv .venv

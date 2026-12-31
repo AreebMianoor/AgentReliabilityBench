@@ -1,7 +1,7 @@
 ---
 name: Independent reproduction
 about: Record a match or discrepancy using public, synthetic inputs
-title: "[Reproduction] v0.5.0 – "
+title: "[Reproduction] v0.5.1 – "
 labels: ''
 assignees: ''
 ---

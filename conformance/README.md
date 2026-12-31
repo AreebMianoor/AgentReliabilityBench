@@ -28,7 +28,7 @@ Each row represents 20 trials across two SDKs, two destination policies and five
 | inflight | Worker accepted, write pending | Destination policy determines writer | 3 |
 | after | Commit complete, tool has yet to return | Replacement reuses original receipt | 3 |
 | lookup | Same commit boundary | Caller retrieves receipt and stops | 1 |
-| resume | Same commit boundary | Caller supplies receipt to fresh answer step | 2 |
+| resume | Same commit boundary | After checking the receipt, the caller starts a fresh scripted step with `order already confirmed: order` | 2 |
 
 ### Ownership at commit
 
@@ -46,7 +46,7 @@ The counter increments on model callback entry, including interrupted calls. It 
 
 Two complete runs produced byte-identical traces on Linux, CPython 3.12.16, SQLite 3.55.0. For a negative control, replace the worker condition `if fenced and current != epoch:` with `if False:` in a temporary copy. Rerun in isolation. The oracle rejected the first fenced handoff. Exactly the ten fenced in-flight records changed. Tests also alter trial identity, cleanup, ownership evidence and model accounting.
 
-The verifier checks this fixture's event sequences, including expected adverse outcomes. Independent review is pending. AI assistance was used for implementation, testing and documentation.
+The verifier checks this fixture's event sequences, including expected adverse outcomes. Automated review covered saved traces and tests. Independent human review and external reproduction remain pending. AI assistance was used for implementation, testing and documentation.
 
 ## Earlier recorded observations
 

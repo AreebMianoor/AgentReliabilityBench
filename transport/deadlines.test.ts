@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs"
 import { expect } from "bun:test"
 import { Clock, Effect, Fiber, Queue, Stream } from "effect"
 import { Headers } from "effect/http"
@@ -69,6 +70,8 @@ for (const [name, plan, end, expected] of plans) {
     expect(outcome).toEqual({result:expected, elapsed:end})
     expect(sends).toBe(name === "connect" ? 0 : 1)
     expect(observed).toEqual(plan.filter(([ms]) => ms <= end).map(([,frame]) => frame))
-    console.log(JSON.stringify({name, plan, ...outcome, sends, observed}))
+    const line = JSON.stringify({name, plan, ...outcome, sends, observed})
+    if (process.env.ARB_CAPTURE === "1") appendFileSync("records.jsonl", line + "\n")
+    else console.log(line)
   }))
 }

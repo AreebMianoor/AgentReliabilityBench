@@ -13,4 +13,5 @@ cd "$tmp/packages/ai"
 if [ "${TYPECHECK:-0}" = 1 ]; then
   node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target esnext --module nodenext --types bun test/deadlines.test.ts
 fi
-bun test test/deadlines.test.ts --timeout 10000
+ARB_CAPTURE=1 bun test test/deadlines.test.ts --timeout 10000 >&2
+cat records.jsonl
