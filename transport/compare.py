@@ -24,14 +24,36 @@ def replay(row, first=150, idle=100):
 BASELINE = Path(__file__).with_name("observed.jsonl")
 
 
+def unique_fields(pairs):
+    row = dict(pairs)
+    if len(row) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return row
+
+
 def read_cases(path):
     cases = {}
-    for line in path.read_text().splitlines():
-        row = json.loads(line)
-        name = row["name"]
-        if name in cases:
-            raise ValueError(f"Duplicate case {name}")
-        cases[name] = row
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        try:
+            row = json.loads(line, object_pairs_hook=unique_fields)
+            if not isinstance(row, dict) or not isinstance(row.get("name"), str):
+                raise ValueError("Expected a named record")
+            name = row["name"]
+            if name in cases:
+                raise ValueError(f"Duplicate case {name}")
+            plan = row.get("plan")
+            if not isinstance(plan, list):
+                raise ValueError("Expected a frame list")
+            last = -1
+            for frame in plan:
+                if (not isinstance(frame, list) or len(frame) != 2
+                        or type(frame[0]) is not int or frame[0] <= last
+                        or frame[1] not in ("ack", "ping", "done", "text", "tool")):
+                    raise ValueError("Invalid scheduled frame")
+                last = frame[0]
+            cases[name] = row
+        except ValueError as exc:
+            raise ValueError(f"{path} line {number}: {exc}") from exc
     if len(cases) != 12:
         raise ValueError("Expected 12 distinct cases")
     return cases

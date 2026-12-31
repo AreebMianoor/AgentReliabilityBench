@@ -28,3 +28,17 @@ class TransportVerification(unittest.TestCase):
                 path.write_text("\n".join(changed))
                 with self.assertRaises(ValueError):
                     verify(path)
+
+    def test_schema_errors_identify_bad_record(self):
+        lines = BASELINE.read_text().splitlines()
+        invalid = ["null", "[]", "{}", '{"name":[]}', '{"name":"a","name":"b","plan":[]}']
+        for plan in (None, 1, [None], [[False, "text"]], [[0, "unknown"]],
+                     [[2, "text"], [1, "done"]], [[0, []]]):
+            invalid.append(json.dumps({"name": "no-frame", "plan": plan}))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "records"
+            for line in invalid:
+                with self.subTest(line=line):
+                    path.write_text("\n".join([lines[0], line, *lines[2:]]))
+                    with self.assertRaisesRegex(ValueError, "line 2:"):
+                        verify(path)
