@@ -1,5 +1,11 @@
 # AgentReliabilityBench
 
+## Agent Recovery Conformance · v0.5.0 candidate
+
+After a cancelled tool cleaned up, a worker it had already dispatched could still write. Both SDKs propagated cancellation. In all 10 forced handoffs with a unique key alone, the obsolete worker created the only receipt. Checking ownership inside the transaction rejected every stale attempt.
+
+[Run the adapters](conformance/README.md) · [Inspect 140 trials](conformance/live.jsonl) · [Compare OpenCode transport deadlines](transport/README.md)
+
 ## [Exactly Once, Wrong Worker](research/exactly-once-wrong-worker.md)
 
 Two workers, one order, one receipt. Did the worker still own the job when the database accepted the write? In five forced handoffs, a unique key prevented duplicates every time while the old worker created every order. Checking ownership under lock and enforcing uniqueness together let only the replacement write.
