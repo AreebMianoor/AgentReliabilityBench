@@ -1,7 +1,7 @@
 ---
 name: Independent reproduction
 about: Record a match or discrepancy using public, synthetic inputs
-title: "[Reproduction] v0.5.1 – "
+title: "[Reproduction] "
 labels: ''
 assignees: ''
 ---
@@ -17,3 +17,6 @@ Please remove secrets, machine names, private paths and real user data.
 - Did the negative control fail as expected?
 - Is this an independent run? Disclose any compensation or affiliation.
 - Smallest sanitized example if the results differ:
+
+- Fresh run digest and image ID if applicable:
+- May we credit your public GitHub handle on the dashboard? Default is no.

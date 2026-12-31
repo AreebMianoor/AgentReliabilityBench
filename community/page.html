@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community · AgentReliabilityBench</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f7f6ef;color:#142c28;font:17px/1.55 system-ui,sans-serif}
+header,footer,.actions,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header,footer{justify-content:space-between;padding:1.5rem 0;border-block:1px solid #bac6ba}
+a{color:#075e50;text-underline-offset:.2em}header a{font-weight:650}
+h1,h2{font:normal clamp(2.6rem,6vw,5.3rem)/1.02 Georgia;letter-spacing:-.035em;margin:.32em 0}
+h2{font-size:clamp(2rem,4vw,3.3rem)}h3{line-height:1.22;font-size:1.32rem;margin:.7rem 0}
+section{padding:clamp(2rem,5vw,4.3rem) 0}p{max-width:62ch}
+small,span{font:600 .8rem/1.5 monospace;color:#396157}small{text-transform:uppercase;letter-spacing:.08em}
+.actions{margin-top:2rem}.button,button{font:inherit;padding:.6rem 1rem;border-radius:2rem;border:1px solid #1b5146;cursor:pointer;color:#14463b;background:transparent}
+.button,button[aria-pressed=true]{background:#14463b;color:white;text-decoration:none}
+:focus-visible{outline:3px solid #bc511f;outline-offset:4px}
+.stats,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.stats{background:#153c33;color:#fafaf0;padding:2rem;border-radius:1rem}
+strong{display:block;font:normal 3.25rem Georgia;color:#d7efa8}
+article{border-top:2px solid #94aa97;padding:1.2rem 0}article p{font-size:1rem}
+.filters{margin:1.5rem 0;gap:.5rem}button{font-size:.92rem}
+[hidden]{display:none}ul{padding-left:1.2rem}code{overflow-wrap:anywhere}
+</style>
+<header><a href="index.html">← AgentReliabilityBench</a><a href="$repo/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></header>
+<main>
+<section><small>Community / Reproduction lab</small>
+<h1>Can you reproduce<br>the handoff?</h1>
+<p>One order survives. Which worker wrote it? Run two SDKs on your machine, then remove the ownership check and see which ten traces change.</p>
+<p>From a clean checkout of main, run <code>sh repro/run.sh</code> with Docker.</p>
+<div class="actions"><a class="button" href="$repo/blob/main/repro/README.md">Run the experiment</a><a href="$repo/issues/new?template=reproduction.md">Report a result ↗</a></div></section>
+<div class="stats">
+<div><strong>$people</strong>Credited external contributors</div>
+<div><strong>$matches</strong>Independent matches</div>
+<div><strong>$differences</strong>Confirmed discrepancies</div>
+</div>
+<section><small>Reviewed through $updated</small><h2>Evidence and credit</h2>
+<ul>$entries</ul><p>Maintained by <a href="https://github.com/AreebMianoor">Areeb Mianoor</a>. The counts exclude maintainer runs. We count public handles once and reports individually. <a href="$repo/tree/main/community">Review criteria and records</a></p></section>
+<section><small>Eight engineering briefs</small><h2>Pick a question</h2>
+<p>These are proposals. Search the brief ID in <a href="$repo/issues">GitHub issues</a> before starting to avoid duplicate work.</p>
+<div class="filters" hidden role="group" aria-label="Filter briefs">
+<button aria-pressed="true">All</button><button aria-pressed="false">First run</button><button aria-pressed="false">Adapter</button><button aria-pressed="false">Measurement</button><button aria-pressed="false">Systems</button></div>
+<p id="count" aria-live="polite"></p>
+<div class="cards">$cards</div></section>
+</main>
+<footer><a href="$repo">Source code</a><a href="$repo/blob/main/LICENSE">MIT license</a></footer>
+<script>
+const filters=document.querySelector('.filters')
+const buttons=filters.querySelectorAll('button')
+const cards=document.querySelectorAll('article')
+for(const button of buttons) button.onclick=()=>{
+ let count=0
+ for(const item of buttons)item.setAttribute('aria-pressed',String(item===button))
+ for(const card of cards){
+  card.hidden=button.textContent!=='All' && card.dataset.group!==button.textContent
+  if(!card.hidden)count++
+ }
+ document.querySelector('#count').textContent=count+(count===1?' brief':' briefs')
+}
+filters.hidden=false
+</script>
+</html>
