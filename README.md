@@ -6,7 +6,13 @@ In one isolated gateway run, a tool finished **17.638 seconds after the runner r
 
 [**Read the field report →**](research/when-an-agent-stops-waiting.md) · [Study design and replays](wave2/README.md) · [Upstream contributions](UPSTREAM.md) · [Author](https://github.com/AreebMianoor)
 
-## Start with a failure
+## New study · [The retry that finished first](recovery/README.md)
+
+A worker dies. A lookup returns no order. Recovery creates one and saves a receipt. Then the original request commits a second order. In **90 controlled trials**, all 20 duplicate outcomes left the caller with a valid receipt. The destination was the only place the duplicate was visible.
+
+[Compare three recovery policies](recovery/README.md) · [Inspect the 90 traces](recovery/trials.jsonl) · [Explore ten event orderings](recovery/interleavings.py)
+
+## Framework experiments
 
 | Question | What the experiment found | Records | Inspect |
 |---|---|---:|---|
@@ -22,7 +28,7 @@ In one isolated gateway run, a tool finished **17.638 seconds after the runner r
 | What survives a history cut or refresh? | All nine partitions preserved pending IDs. A separate retriever lost its only source. | 13 | [Deep Agents and LlamaIndex](integrity.py) · [data](integrity.jsonl) |
 | Can retrieval look healthy with missing evidence? | The stable sibling remained visible while a refreshed source disappeared. | 10 | [LlamaIndex](wave2/membership.py) · [data](wave2/membership.jsonl) |
 
-**182 JSONL records across 11 datasets and nine projects.** Records include controls, repeated trials, individual stages and a concurrency summary. They have different denominators. The archive supports comparisons within a fixture. It cannot rank frameworks or estimate production failure rates.
+**182 framework JSONL records across 11 datasets and nine projects.** Records include controls, repeated trials, individual stages and a concurrency summary. They have different denominators. The 90 worker recovery trials above are a separate dataset. The archive supports comparisons within a fixture. It cannot rank frameworks or estimate production failure rates.
 
 ## Check the evidence
 
@@ -30,6 +36,7 @@ From a checkout, run the offline audit with Python 3.12. It reads the committed 
 
 ```sh
 python3 audit.py
+python3 recovery/check.py
 ```
 
 To generate new observations, use the [original setup](#reproduce) and [follow-up instructions](wave2/README.md). The gateway needs its own opt-in run. Keep new traces separate from the published observations. Exact timings vary.
