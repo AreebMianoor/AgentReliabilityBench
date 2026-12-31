@@ -1,0 +1,125 @@
+{"case": "race", "policy": "blind", "repeat": 0, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "blind", "repeat": 1, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "blind", "repeat": 2, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "blind", "repeat": 3, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "blind", "repeat": 4, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "check", "repeat": 0, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "check", "repeat": 1, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "check", "repeat": 2, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "check", "repeat": 3, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "check", "repeat": 4, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "fence", "repeat": 0, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "fence", "repeat": 1, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "fence", "repeat": 2, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "fence", "repeat": 3, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "fence", "repeat": 4, "outcomes": ["created", "created", "created", "created", "created", "created", "created", "created"], "committed_epochs": [1, 1, 1, 1, 1, 1, 1, 1]}
+{"case": "race", "policy": "unique", "repeat": 0, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "unique", "repeat": 1, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "unique", "repeat": 2, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "unique", "repeat": 3, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "unique", "repeat": 4, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "both", "repeat": 0, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "both", "repeat": 1, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "both", "repeat": 2, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "both", "repeat": 3, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "race", "policy": "both", "repeat": 4, "outcomes": ["created", "reused", "reused", "reused", "reused", "reused", "reused", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "blind", "repeat": 0, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "blind", "repeat": 1, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "blind", "repeat": 2, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "blind", "repeat": 3, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "blind", "repeat": 4, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "check", "repeat": 0, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "check", "repeat": 1, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "check", "repeat": 2, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "check", "repeat": 3, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "check", "repeat": 4, "outcomes": ["created", "created"], "committed_epochs": [1, 2]}
+{"case": "stale", "policy": "fence", "repeat": 0, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "fence", "repeat": 1, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "fence", "repeat": 2, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "fence", "repeat": 3, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "fence", "repeat": 4, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "unique", "repeat": 0, "outcomes": ["created", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "unique", "repeat": 1, "outcomes": ["created", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "unique", "repeat": 2, "outcomes": ["created", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "unique", "repeat": 3, "outcomes": ["created", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "unique", "repeat": 4, "outcomes": ["created", "reused"], "committed_epochs": [1]}
+{"case": "stale", "policy": "both", "repeat": 0, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "both", "repeat": 1, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "both", "repeat": 2, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "both", "repeat": 3, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "stale", "policy": "both", "repeat": 4, "outcomes": ["stale", "created"], "committed_epochs": [2]}
+{"case": "lost_ack", "policy": "blind", "repeat": 0, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "blind", "repeat": 1, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "blind", "repeat": 2, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "blind", "repeat": 3, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "blind", "repeat": 4, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "check", "repeat": 0, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "check", "repeat": 1, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "check", "repeat": 2, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "check", "repeat": 3, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "check", "repeat": 4, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "fence", "repeat": 0, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "fence", "repeat": 1, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "fence", "repeat": 2, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "fence", "repeat": 3, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "fence", "repeat": 4, "outcomes": ["lost_ack", "created"], "committed_epochs": [1, 2]}
+{"case": "lost_ack", "policy": "unique", "repeat": 0, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "unique", "repeat": 1, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "unique", "repeat": 2, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "unique", "repeat": 3, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "unique", "repeat": 4, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "both", "repeat": 0, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "both", "repeat": 1, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "both", "repeat": 2, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "both", "repeat": 3, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "lost_ack", "policy": "both", "repeat": 4, "outcomes": ["lost_ack", "reused"], "committed_epochs": [1]}
+{"case": "uncommitted", "policy": "blind", "repeat": 0, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "blind", "repeat": 1, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "blind", "repeat": 2, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "blind", "repeat": 3, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "blind", "repeat": 4, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "check", "repeat": 0, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "check", "repeat": 1, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "check", "repeat": 2, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "check", "repeat": 3, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "check", "repeat": 4, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "fence", "repeat": 0, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "fence", "repeat": 1, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "fence", "repeat": 2, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "fence", "repeat": 3, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "fence", "repeat": 4, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "unique", "repeat": 0, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "unique", "repeat": 1, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "unique", "repeat": 2, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "unique", "repeat": 3, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "unique", "repeat": 4, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "both", "repeat": 0, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "both", "repeat": 1, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "both", "repeat": 2, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "both", "repeat": 3, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "uncommitted", "policy": "both", "repeat": 4, "outcomes": ["uncommitted", "created"], "committed_epochs": [2]}
+{"case": "normal", "policy": "blind", "repeat": 0, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "blind", "repeat": 1, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "blind", "repeat": 2, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "blind", "repeat": 3, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "blind", "repeat": 4, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "check", "repeat": 0, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "check", "repeat": 1, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "check", "repeat": 2, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "check", "repeat": 3, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "check", "repeat": 4, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "fence", "repeat": 0, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "fence", "repeat": 1, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "fence", "repeat": 2, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "fence", "repeat": 3, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "fence", "repeat": 4, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "unique", "repeat": 0, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "unique", "repeat": 1, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "unique", "repeat": 2, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "unique", "repeat": 3, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "unique", "repeat": 4, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "both", "repeat": 0, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "both", "repeat": 1, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "both", "repeat": 2, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "both", "repeat": 3, "outcomes": ["created"], "committed_epochs": [1]}
+{"case": "normal", "policy": "both", "repeat": 4, "outcomes": ["created"], "committed_epochs": [1]}

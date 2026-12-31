@@ -1,0 +1,30 @@
+{"case": "normal", "version": "before", "repeat": 0, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "before", "version": "before", "repeat": 0, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "partial", "version": "before", "repeat": 0, "bytes": 113920, "copies": 2, "followups": 1, "writes": 89, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "interrupt", "version": "before", "repeat": 0, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [2], "errors": 0}
+{"case": "combined", "version": "before", "repeat": 0, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [1, 2], "errors": 0}
+{"case": "silence", "version": "before", "repeat": 0, "bytes": 83200, "copies": 0, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "normal", "version": "before", "repeat": 1, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "before", "version": "before", "repeat": 1, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "partial", "version": "before", "repeat": 1, "bytes": 113920, "copies": 2, "followups": 1, "writes": 89, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "interrupt", "version": "before", "repeat": 1, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [2], "errors": 0}
+{"case": "combined", "version": "before", "repeat": 1, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [1, 2], "errors": 0}
+{"case": "silence", "version": "before", "repeat": 1, "bytes": 83200, "copies": 0, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "normal", "version": "before", "repeat": 2, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "before", "version": "before", "repeat": 2, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "partial", "version": "before", "repeat": 2, "bytes": 113920, "copies": 2, "followups": 1, "writes": 89, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "interrupt", "version": "before", "repeat": 2, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [2], "errors": 0}
+{"case": "combined", "version": "before", "repeat": 2, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [1, 2], "errors": 0}
+{"case": "silence", "version": "before", "repeat": 2, "bytes": 83200, "copies": 0, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "normal", "version": "before", "repeat": 3, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "before", "version": "before", "repeat": 3, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "partial", "version": "before", "repeat": 3, "bytes": 113920, "copies": 2, "followups": 1, "writes": 89, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "interrupt", "version": "before", "repeat": 3, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [2], "errors": 0}
+{"case": "combined", "version": "before", "repeat": 3, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [1, 2], "errors": 0}
+{"case": "silence", "version": "before", "repeat": 3, "bytes": 83200, "copies": 0, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "normal", "version": "before", "repeat": 4, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
+{"case": "before", "version": "before", "repeat": 4, "bytes": 83200, "copies": 1, "followups": 1, "writes": 65, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "partial", "version": "before", "repeat": 4, "bytes": 113920, "copies": 2, "followups": 1, "writes": 89, "interrupted": false, "requests": [1, 2], "errors": 0}
+{"case": "interrupt", "version": "before", "repeat": 4, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [2], "errors": 0}
+{"case": "combined", "version": "before", "repeat": 4, "bytes": 57600, "copies": 0, "followups": 1, "writes": 45, "interrupted": true, "requests": [1, 2], "errors": 0}
+{"case": "silence", "version": "before", "repeat": 4, "bytes": 83200, "copies": 0, "followups": 1, "writes": 65, "interrupted": false, "requests": [2], "errors": 0}
