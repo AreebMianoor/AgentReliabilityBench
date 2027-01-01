@@ -6,6 +6,8 @@ from pathlib import Path
 from .verify import ARCHIVE, ROOT, check, predict, TOTALS
 
 FILES = {
+    "docs/guest-failures.jsonl":"Linux guest partition and client termination",
+    "docs/provider.jsonl":"OpenAI Agents and Pydantic AI against Stripe mock",
     "docs/settlement.jsonl":"Charge and refund recovery with voice and notification evidence",
     "docs/settlement-races.jsonl":"Two-process refund races",
     "docs/bookings.jsonl":"Booking changes and cancellations",

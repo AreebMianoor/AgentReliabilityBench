@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is a retry safe after the connection drops? | AgentReliabilityBench</title>
+<meta name="description" content="Two Linux VMs, two agent SDKs and an offline release gate for testing duplicate orders and confirmation failures.">
+<link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/retry.html">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is a retry safe after the connection drops?">
+<meta property="og:description" content="Two Linux VMs, two agent SDKs and an offline release gate for testing duplicate orders and confirmation failures.">
+<meta property="og:url" content="https://areebmianoor.github.io/AgentReliabilityBench/retry.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/retry.html", "name": "Is a retry safe after the connection drops?", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "Is a retry safe after the connection drops?", "description": "Two Linux VMs, two agent SDKs and an offline release gate for testing duplicate orders and confirmation failures.", "datePublished": "2027-01-01", "isAccessibleForFree": true}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">AgentReliabilityBench</a>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html">Payments</a><a href="booking.html">Bookings</a><a href="retry.html" aria-current="page">Retries</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<main id="main">
+<h1>Is a retry safe after the connection drops?</h1>
+<p>A missing reply leaves the outcome uncertain. In our two-machine test, the destination had already saved an order. Retrying after reconnect created a second order. Remembering the operation key prevented that duplicate in this test.</p>
+<p>AgentReliabilityBench 1.0.0-rc.1 · Areeb Mianoor · January 2027</p>
+<h2>What happened across the network?</h2>
+<p>Two Linux virtual machines ran on one physical host. The first accepted an order over TCP. We held the acknowledgement, took its network interface down and checked that the second guest could no longer reach it. We killed the waiting client process, restored the link and retried.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Destination rule</th>
+<th style="text-align: right;">Orders saved</th>
+<th>Retry received confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Append on every request</td>
+<td style="text-align: right;">2</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Remember the operation key</td>
+<td style="text-align: right;">1</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both clients saw success on retry. Only the destination records revealed the difference. We ran both cases twice with identical results. The key and record lived in guest memory. This test did not kill the destination or exercise independent physical hosts.</p>
+<h2>What did the agent frameworks do?</h2>
+<p>We ran OpenAI Agents SDK 0.30.0 and Pydantic AI Slim 2.85.0 with scripted models. Each invoked a tool that contacted Stripe’s local mock. The counts below are per SDK across an initial request and a recovery run.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Tool requests</th>
+<th style="text-align: right;">Scripted model calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replay the same operation</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Start a different operation</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Supply a known receipt</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The caller supplied the recovery policy. The SDKs did not independently decide whether to retry. The mock cannot verify provider idempotency. An optional hosted sandbox adapter checks payment intent identity. That live sandbox run is still pending.</p>
+<h2>How can a team use this?</h2>
+<p>Run the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/releasecheck">offline deployment gate</a> against your own synthetic adapter export. It checks the <a href="settlement.html">32 settlement cases</a>, flags failures by scenario and can enforce a token ceiling. Require the VM and hosted reports explicitly when those checks matter.</p>
+<p>The network experiment, SDK probes and adapter gate are separate tests. Passing them does not certify an end-to-end payment system. The next test is to run the hosted sandbox identity check with isolated test credentials and reproduce these results outside the author’s environment.</p>
+<p><a href="guest-failures.jsonl">Network records</a> · <a href="provider.jsonl">SDK mock records</a> · <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/releasecheck">Test methodology</a></p>
+<p>Only synthetic data was used. AI assistance supported implementation and writing.</p>
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/retry.md">View source</a><a href="citation.bib">Cite the paper</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/LICENSE">MIT license</a></footer>
+</body></html>

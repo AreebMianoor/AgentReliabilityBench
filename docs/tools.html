@@ -14,7 +14,7 @@
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="./">AgentReliabilityBench</a>
-<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html">Payments</a><a href="booking.html">Bookings</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html" aria-current="page">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html">Payments</a><a href="booking.html">Bookings</a><a href="retry.html">Retries</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html" aria-current="page">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
 <main id="main">
 <h1>Check your own synthetic receipts</h1>
 <p>Use Python 3.10 or later and Git. In a fresh virtual environment install the CLI from the project's tools tag.</p>
@@ -32,6 +32,8 @@ arb check sample.jsonl
 <p>Run <code>arb check stale.jsonl</code>. Expect one ownership mismatch, zero duplicates and exit 1. Change writer to 2 to test the passing case. Include the corrected row twice to test duplication. Exit 2 means invalid input. See the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/spec/receipts.schema.json">receipt schema</a> and <a href="specification.html">full rules</a>.</p>
 <h2>Check payments and customer confirmations</h2>
 <p>From the repository root run <code>python -m settlement.check settlement/verified.jsonl</code>. This separate checkout tool validates a complete 32-case synthetic adapter export. <a href="settlement.html">Study and instructions</a>.</p>
+<h2>Transaction integrity release candidate</h2>
+<p><a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/releasecheck">Check a synthetic adapter in CI</a> with optional VM and Stripe sandbox reports. This separate Action accepts settlement traces. The receipt Action below accepts three-field records.</p>
 <h2>GitHub Action</h2>
 <p>Add these steps to a Linux job with Python 3.10+ and read-only contents permission. Supply a workspace-relative path to a synthetic receipt export. Use a reviewed full commit SHA for production pinning.</p>
 <pre><code class="language-yaml">permissions:

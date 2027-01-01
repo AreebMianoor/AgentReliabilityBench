@@ -62,6 +62,8 @@ render("index.html", "Can an AI agent still write after cancellation?", desc,
             codeRepository=repo, programmingLanguage=["Python","TypeScript"],
             license="https://opensource.org/license/mit", isAccessibleForFree=True))
 pages = [
+    ("retry","research/retry.md","TechArticle","Is a retry safe after the connection drops?",
+     "Two Linux VMs, two agent SDKs and an offline release gate for testing duplicate orders and confirmation failures."),
     ("settlement","research/settlement.md","TechArticle","Can a correct payment still produce a false confirmation?",
      "Test duplicate refunds, ownership changes, revoked notifications, premature voice confirmations and recovery budgets."),
     ("booking","research/booking.md","TechArticle","Can a cancelled booking come back?",

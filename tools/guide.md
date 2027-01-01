@@ -26,6 +26,10 @@ Run `arb check stale.jsonl`. Expect one ownership mismatch, zero duplicates and 
 
 From the repository root run `python -m settlement.check settlement/verified.jsonl`. This separate checkout tool validates a complete 32-case synthetic adapter export. [Study and instructions](https://areebmianoor.github.io/AgentReliabilityBench/settlement.html).
 
+## Transaction integrity release candidate
+
+[Check a synthetic adapter in CI](https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/releasecheck) with optional VM and Stripe sandbox reports. This separate Action accepts settlement traces. The receipt Action below accepts three-field records.
+
 ## GitHub Action
 
 Add these steps to a Linux job with Python 3.10+ and read-only contents permission. Supply a workspace-relative path to a synthetic receipt export. Use a reviewed full commit SHA for production pinning.

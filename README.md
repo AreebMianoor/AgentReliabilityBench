@@ -4,6 +4,12 @@
 
 [Contribute](CONTRIBUTING.md) · [Choose a starter brief](community/README.md) · [Reproduce in Docker](repro/README.md) · [Community dashboard](https://areebmianoor.github.io/AgentReliabilityBench/community.html)
 
+## Transaction integrity for AI agents · 1.0.0-rc.1
+
+[Network failure study](https://areebmianoor.github.io/AgentReliabilityBench/retry.html) · [Deployment gate and SDK adapters](releasecheck/README.md)
+
+Two isolated Linux VMs tested a broken link and a killed client. Both SDKs ran against Stripe’s local mock. Hosted identity verification remains pending.
+
 ## Can a correct payment still produce a false confirmation?
 
 [Study](https://areebmianoor.github.io/AgentReliabilityBench/settlement.html) · [Test your own synthetic adapter](settlement/README.md) · [128 traces](docs/settlement.jsonl) · [80 races](docs/settlement-races.jsonl)

@@ -14,7 +14,7 @@
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="./">AgentReliabilityBench</a>
-<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html">Payments</a><a href="booking.html">Bookings</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html">Payments</a><a href="booking.html">Bookings</a><a href="retry.html">Retries</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
 <main id="main">
 <section>
 <p class="by">Research by <a href="https://github.com/AreebMianoor">Areeb Mianoor</a> · January 1, 2027</p>
@@ -38,6 +38,9 @@
 <p>A customer moves an appointment, then cancels. If the calendar deletes the booking, the delayed move can bring it back. We tested five ways to handle the same requests.</p>
 <p><a href="booking.html">Step through the booking study</a> · <a href="impact.html">Estimate support work</a></p>
 <p>For more examples, <a href="data.html">search the datasets</a> or <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/UPSTREAM.md">review submitted patches and reproductions</a>.</p></section>
+<section><h2>Is a retry safe after a disconnect?</h2>
+<p>Two clients got the same successful reply after a network failure. One created a duplicate order. We traced the difference across two Linux virtual machines.</p>
+<p><a href="retry.html">Read the experiment</a> · <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/releasecheck">Use the deployment gate</a></p></section>
 <section id="rerun"><h2>Reproduce the result</h2>
 <p>AgentReliabilityBench is an open-source test suite for AI agent cancellation, retries and recovery. With Git, a POSIX shell and Docker running Linux containers, run these commands in a new directory.</p>
 <pre><code>git clone https://github.com/AreebMianoor/AgentReliabilityBench.git
