@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Agent Recovery Conformance · 140 scripted SDK trials",
+  "description": "Synthetic worker ownership, cancellation and recovery traces across two SDKs and seven schedules.",
+  "creator": {
+    "@type": "Person",
+    "name": "Areeb Mianoor",
+    "url": "https://github.com/AreebMianoor"
+  },
+  "license": "https://opensource.org/license/mit",
+  "version": "0.5.1",
+  "url": "https://areebmianoor.github.io/AgentReliabilityBench/paper.html#data",
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/x-ndjson",
+    "contentUrl": "https://raw.githubusercontent.com/AreebMianoor/AgentReliabilityBench/v0.5.1/conformance/live.jsonl"
+  }
+}

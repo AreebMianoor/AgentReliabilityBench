@@ -1,0 +1,28 @@
+name: Receipt checker smoke test
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          receipts: examples/safe.jsonl
+      - run: python3 -m unittest tools.test_receipts tools.test_pages
+      - run: node tools/test_metrics.mjs
+      - name: Test installed wheel outside checkout
+        run: |
+          python3 -m venv "$RUNNER_TEMP/arb"
+          "$RUNNER_TEMP/arb/bin/python" -m pip install .
+          cd "$RUNNER_TEMP"
+          arb/bin/arb verify
+          arb/bin/arb example > sample.jsonl
+          arb/bin/arb check sample.jsonl

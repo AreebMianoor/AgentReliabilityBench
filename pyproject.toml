@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-reliability-bench"
+version = "0.1.0"
+description = "Offline agent effect and handoff trace checks"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Areeb Mianoor"}]
+
+[project.scripts]
+arb = "arb.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["arb"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"conformance/verify_live.py" = "arb/verify_live.py"
+"conformance/live.jsonl" = "arb/live.jsonl"

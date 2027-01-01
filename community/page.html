@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Community · AgentReliabilityBench</title>
+<meta name="description" content="Track independent agent recovery reproductions, verified citations and public GitHub activity. Choose a synthetic engineering task.">
+<link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/community.html">
+<script defer src="metrics.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f7f6ef;color:#142c28;font:17px/1.55 system-ui,sans-serif}
 header,footer,.actions,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
@@ -36,6 +39,11 @@ article{border-top:2px solid #94aa97;padding:1.2rem 0}article p{font-size:1rem}
 </div>
 <section><small>Reviewed through $updated</small><h2>Evidence and credit</h2>
 <ul>$entries</ul><p>Maintained by <a href="https://github.com/AreebMianoor">Areeb Mianoor</a>. The counts exclude maintainer runs. We count public handles once and reports individually. <a href="$repo/tree/main/community">Review criteria and records</a></p></section>
+<section id="adoption"><small>Adoption and citations</small><h2>Who is using the work?</h2>
+<div class="stats">$metrics<div><strong>$citation_count</strong>Verified external citations</div></div>
+<p id="observed">GitHub counts recorded $observed</p>
+<p>Stars, forks and watchers measure public interest. The report count above tracks verified independent runs. Citation entries are reviewed manually and may be incomplete.</p><ul>$references</ul>
+<a href="$repo/blob/main/community/monitoring.md">How we count references</a> · <a href="$repo/blob/main/community/discussions.md">Discussion proposals</a></section>
 <section><small>Eight engineering briefs</small><h2>Pick a question</h2>
 <p>These are proposals. Search the brief ID in <a href="$repo/issues">GitHub issues</a> before starting to avoid duplicate work.</p>
 <div class="filters" hidden role="group" aria-label="Filter briefs">

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test agent receipts with the CLI and GitHub Action | AgentReliabilityBench</title>
+<meta name="description" content="Install arb and validate synthetic agent receipts locally, in CI, in Claude Code or in Codex."><link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/tools.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/tools.html", "name": "Test agent receipts with the CLI and GitHub Action", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "Test agent receipts with the CLI and GitHub Action", "description": "Install arb and validate synthetic agent receipts locally, in CI, in Claude Code or in Codex.", "datePublished": "2027-01-01"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#142c28;font:17px/1.56 system-ui,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,nav,footer,.flex{display:flex;gap:1.3rem;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{padding:24px 0}header{border-bottom:1px solid #abb9ad}a{color:#075e4b;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#973818}nav,footer{font-size:15px}.brand{font-weight:740;letter-spacing:-.045em;font-size:21px}section{padding:clamp(38px,6vw,85px) 0;border-bottom:1px solid #abb9ad}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}h1,h2,h3,p{margin:0 0 1.2rem}h1,h2{font:normal clamp(45px,5.5vw,78px)/1.02 Georgia,serif;letter-spacing:-.048em}h2{font-size:clamp(34px,4vw,54px)}h3{font-size:21px}small,.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}.tag{color:#176753}.button{display:inline-block;background:#135747;color:white;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:600}.button:hover{color:white;background:#0b392f}article{padding:clamp(18px,3vw,38px);background:#102f2b;color:#fff;border-radius:12px}article small{color:#b2d4c6}fieldset{margin:18px 0;padding:0;border:0;display:flex;gap:6px;flex-wrap:wrap}legend{margin-bottom:10px;font-size:14px}button{font:inherit;font-size:14px;border:1px solid #85ada2;padding:9px;color:#e2f0ea;background:transparent;cursor:pointer;border-radius:4px}button[aria-pressed=true]{background:#d6f695;color:#152e29;border-color:#d6f695}ol{padding-left:24px}li{padding:9px 0;border-top:1px solid #42605b}li::marker{font-family:monospace;color:#b4d0c8}output{display:block;font-weight:650;color:#ffb69b}output.good{color:#d6f695}.note{font-size:14px;color:#4a605a}audio{display:block;width:100%;margin:8px 0 20px}figure{margin:0}strong{font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:28px 0}.pair div{padding:18px 0;border-top:2px solid #176753}.num{font:normal 52px Georgia;display:block}.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}a:focus-visible,button:focus-visible{outline:3px solid #da7029;outline-offset:4px}@media(max-width:780px){.grid{grid-template-columns:1fr;gap:30px}nav{gap:15px}.pair{gap:14px}.links{gap:13px}header{gap:10px}.brand{font-size:19px}article{min-width:0}body{font-size:16px}}
+nav{gap:1rem}.pair>div,.grid>div{min-width:0}a{overflow-wrap:anywhere}@media(max-width:560px){#reference .pair{grid-template-columns:1fr}nav{gap:.75rem}header{align-items:flex-start}}
+main{max-width:760px;padding:4rem 0;line-height:1.7;overflow-wrap:anywhere}
+h1{font-size:clamp(42px,6vw,74px)}h2{font-size:clamp(28px,4vw,40px);margin-top:3rem}
+h3{margin-top:2rem}.scroll,pre{overflow:auto;margin:2rem 0}table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{text-align:left;padding:.8rem;border-bottom:1px solid #aebcaf;min-width:8rem}
+pre{background:#102f2b;color:#e1f8bf;padding:1.25rem;font-size:15px;border-radius:8px}
+@media print{header,footer{display:none}pre{white-space:pre-wrap;color:black}main{padding:0}}
+</style></head><body><header><a class="brand" href="./">AgentReliabilityBench</a><nav><a href="paper.html">Paper</a><a href="specification.html">Specification</a><a href="tools.html">CLI &amp; Action</a><a href="community.html">Contribute</a><a href="./#voice">Voice</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub ↗</a></nav></header><main><h1>Check your own synthetic receipts</h1>
+<p>Use Python 3.10 or later and Git. In a fresh virtual environment install the CLI from the project's tools tag.</p>
+<pre><code class="language-sh">python -m pip install git+https://github.com/AreebMianoor/AgentReliabilityBench.git@tools-v0.1.0
+arb --version
+arb verify
+arb example &gt; sample.jsonl
+arb check sample.jsonl
+</code></pre>
+<p>Use a new output filename to avoid overwriting existing data. The archive check validates historical records. For fresh SDK execution, clone the project and run <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/repro">the Docker kit</a>.</p>
+<h2>Try a counterexample</h2>
+<p>Create a file named stale.jsonl with just this synthetic line.</p>
+<pre><code class="language-json">{&quot;operation&quot;:&quot;order-1&quot;,&quot;writer&quot;:1,&quot;owner&quot;:2}
+</code></pre>
+<p>Run <code>arb check stale.jsonl</code>. Expect one ownership mismatch, zero duplicates and exit 1. Change writer to 2 to test the passing case. Include the corrected row twice to test duplication. Exit 2 means invalid input. See the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/spec/receipts.schema.json">receipt schema</a> and <a href="https://areebmianoor.github.io/AgentReliabilityBench/specification.html">full rules</a>.</p>
+<h2>GitHub Action</h2>
+<p>Add these steps to a Linux job with Python 3.10+ and read-only contents permission. Supply a workspace-relative path to a synthetic receipt export. Use a reviewed full commit SHA for production pinning.</p>
+<pre><code class="language-yaml">permissions:
+  contents: read
+steps:
+  - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    with:
+      persist-credentials: false
+  - uses: AreebMianoor/AgentReliabilityBench@759f06ccc2c72a3080c2453e06bcba8f23320454
+    with:
+      receipts: test-results/receipts.jsonl
+</code></pre>
+<p>The action fails on a violation or unreadable input. It cannot detect a missing operation, establish that your producer tells the truth or prevent a write. It requires no credentials for the check.</p>
+<h2>Claude Code and Codex</h2>
+<p>Install the CLI first. For another trusted project, review and copy the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.claude/skills/arb-check">Claude Code folder</a> into <code>.claude/skills/arb-check</code> or the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.agents/skills/arb-check">Codex folder</a> into <code>.agents/skills/arb-check</code>. In a fresh session invoke <code>/arb-check</code> in Claude Code or <code>$arb-check</code> in Codex with a synthetic file path. Report only aggregate results. Both skills use the same CLI.</p></main>
+<footer><a href="./">All research</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/tools/guide.md">View source</a><a href="community.html">Contribute</a></footer></body></html>

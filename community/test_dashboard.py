@@ -50,3 +50,16 @@ class Dashboard(unittest.TestCase):
                 self.assertTrue((ROOT.parent / link.split("/blob/main/")[1]).is_file(), link)
         current = evidence(json.loads((ROOT / "ledger.json").read_text()))
         self.assertIn(current["entries"], page)
+
+
+class Adoption(unittest.TestCase):
+    def test_metrics_and_verified_citations(self):
+        from build import adoption
+        stats = dict(stargazers_count=2, forks_count=1, subscribers_count=0, date="2027-01-01")
+        item = dict(title="<test>", url="https://example.org/paper", date=stats["date"])
+        self.assertIn("&lt;test&gt;", adoption(stats, [item])["references"])
+        for entries in ([item, item], [{**item, "url": "javascript:void(0)"}]):
+            with self.assertRaises(ValueError):
+                adoption(stats, entries)
+        with self.assertRaises(ValueError):
+            adoption({**stats, "forks_count": True}, [])

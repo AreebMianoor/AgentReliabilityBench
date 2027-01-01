@@ -41,8 +41,32 @@ def evidence(data):
                 entries="".join(entries) or empty, updated=data["as_of"])
 
 
+def adoption(stats, citations):
+    from urllib.parse import urlparse
+
+    observed = date.fromisoformat(stats["date"])
+    parts = []
+    for key, label in (("stargazers_count", "Stars"), ("forks_count", "Forks"),
+                       ("subscribers_count", "Watchers")):
+        if type(stats[key]) is not int or stats[key] < 0:
+            raise ValueError("Invalid count")
+        parts.append(f'<div><strong id="{key}">{stats[key]}</strong>{label}</div>')
+    refs = {}
+    for item in citations:
+        link = item["url"]
+        parsed = urlparse(link)
+        if parsed.scheme != "https" or not parsed.hostname or link in refs:
+            raise ValueError("Expected a unique HTTPS reference")
+        reviewed = date.fromisoformat(item["date"])
+        refs[link] = f'<li><a href="{escape(link)}">{escape(item["title"])}</a> · reviewed {reviewed}</li>'
+    return dict(metrics="".join(parts), observed=observed, citation_count=len(refs),
+                references="".join(refs.values()) or "<li>No external citations verified yet.</li>")
+
+
 def main():
     data = evidence(json.loads((ROOT / "ledger.json").read_text()))
+    data.update(adoption(json.loads((ROOT / "metrics.json").read_text()),
+                         json.loads((ROOT / "citations.json").read_text())))
     cards, links = [], []
     for i in range(1, 9):
         code = f"ARB-{i:02}"

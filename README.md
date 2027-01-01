@@ -1,5 +1,7 @@
 # AgentReliabilityBench
 
+[Read the technical paper](https://areebmianoor.github.io/AgentReliabilityBench/paper.html) · [Execution integrity draft 0.1](spec/README.md) · [Install the CLI and GitHub Action](tools/guide.md) · [Discussion drafts](community/discussions.md)
+
 [Contribute](CONTRIBUTING.md) · [Choose a starter brief](community/README.md) · [Reproduce in Docker](repro/README.md) · [Community dashboard](https://areebmianoor.github.io/AgentReliabilityBench/community.html)
 
 ## Agent Recovery Conformance · v0.5.1

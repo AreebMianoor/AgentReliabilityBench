@@ -2,6 +2,8 @@
 
 These are issue drafts. Search GitHub for the brief ID before starting. For a substantial change, propose a plan in an issue first. [How to contribute](../CONTRIBUTING.md) · [Dashboard](https://areebmianoor.github.io/AgentReliabilityBench/community.html)
 
+See [discussion drafts](discussions.md) and [adoption and citation monitoring](monitoring.md).
+
 ## Maintaining the dashboard
 
 Check merged PRs and public reproduction reports. Review evidence manually before editing ledger.json and update as_of. Count only external merged PRs in contributions. Add a report only after verifying a fresh independent execution and reviewing its control, revision, environment, conflicts of interest and disclosed affiliations. Do not count setup attempts, project reruns or paid work as independent. A confirmed discrepancy qualifies. Use an issue number once and update that entry if corrected.

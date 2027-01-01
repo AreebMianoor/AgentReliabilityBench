@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEI 0.1 committed effect",
+  "description": "One row. Apply the specification for integer encoding, repeated keys, cross-row checks, sizes and provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation", "writer", "owner"],
+  "properties": {
+    "operation": {"type":"string","minLength":1,"maxLength":128,"pattern":"\\S"},
+    "writer": {"type":"integer","minimum":1},
+    "owner": {"type":"integer","minimum":1}
+  }
+}

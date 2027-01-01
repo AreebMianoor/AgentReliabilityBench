@@ -1,0 +1,15 @@
+name: AgentReliabilityBench receipt check
+description: Check synthetic committed effects for repeated operations and ownership mismatches
+inputs:
+  receipts:
+    description: Workspace-relative JSONL file of synthetic committed effects
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RECEIPTS: ${{ inputs.receipts }}
+      run: |
+        set -eu
+        python3 -I "$GITHUB_ACTION_PATH/tools/check_action.py"

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One order, wrong worker | AgentReliabilityBench</title>
+<meta name="description" content="A controlled study of cancellation, stale workers and receipt-directed recovery in OpenAI Agents SDK and Pydantic AI."><link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/paper.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/paper.html", "name": "One order, wrong worker", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "One order, wrong worker", "description": "A controlled study of cancellation, stale workers and receipt-directed recovery in OpenAI Agents SDK and Pydantic AI.", "datePublished": "2027-01-01"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Agent Recovery Conformance · 140 scripted SDK trials", "description": "Synthetic worker ownership, cancellation and recovery traces across two SDKs and seven schedules.", "creator": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "license": "https://opensource.org/license/mit", "version": "0.5.1", "url": "https://areebmianoor.github.io/AgentReliabilityBench/paper.html#data", "distribution": {"@type": "DataDownload", "encodingFormat": "application/x-ndjson", "contentUrl": "https://raw.githubusercontent.com/AreebMianoor/AgentReliabilityBench/v0.5.1/conformance/live.jsonl"}}</script><meta name="citation_title" content="One order, wrong worker"><meta name="citation_author" content="Mianoor, Areeb"><meta name="citation_publication_date" content="2027/01/01">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#142c28;font:17px/1.56 system-ui,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,nav,footer,.flex{display:flex;gap:1.3rem;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{padding:24px 0}header{border-bottom:1px solid #abb9ad}a{color:#075e4b;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#973818}nav,footer{font-size:15px}.brand{font-weight:740;letter-spacing:-.045em;font-size:21px}section{padding:clamp(38px,6vw,85px) 0;border-bottom:1px solid #abb9ad}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}h1,h2,h3,p{margin:0 0 1.2rem}h1,h2{font:normal clamp(45px,5.5vw,78px)/1.02 Georgia,serif;letter-spacing:-.048em}h2{font-size:clamp(34px,4vw,54px)}h3{font-size:21px}small,.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}.tag{color:#176753}.button{display:inline-block;background:#135747;color:white;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:600}.button:hover{color:white;background:#0b392f}article{padding:clamp(18px,3vw,38px);background:#102f2b;color:#fff;border-radius:12px}article small{color:#b2d4c6}fieldset{margin:18px 0;padding:0;border:0;display:flex;gap:6px;flex-wrap:wrap}legend{margin-bottom:10px;font-size:14px}button{font:inherit;font-size:14px;border:1px solid #85ada2;padding:9px;color:#e2f0ea;background:transparent;cursor:pointer;border-radius:4px}button[aria-pressed=true]{background:#d6f695;color:#152e29;border-color:#d6f695}ol{padding-left:24px}li{padding:9px 0;border-top:1px solid #42605b}li::marker{font-family:monospace;color:#b4d0c8}output{display:block;font-weight:650;color:#ffb69b}output.good{color:#d6f695}.note{font-size:14px;color:#4a605a}audio{display:block;width:100%;margin:8px 0 20px}figure{margin:0}strong{font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:28px 0}.pair div{padding:18px 0;border-top:2px solid #176753}.num{font:normal 52px Georgia;display:block}.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}a:focus-visible,button:focus-visible{outline:3px solid #da7029;outline-offset:4px}@media(max-width:780px){.grid{grid-template-columns:1fr;gap:30px}nav{gap:15px}.pair{gap:14px}.links{gap:13px}header{gap:10px}.brand{font-size:19px}article{min-width:0}body{font-size:16px}}
+nav{gap:1rem}.pair>div,.grid>div{min-width:0}a{overflow-wrap:anywhere}@media(max-width:560px){#reference .pair{grid-template-columns:1fr}nav{gap:.75rem}header{align-items:flex-start}}
+main{max-width:760px;padding:4rem 0;line-height:1.7;overflow-wrap:anywhere}
+h1{font-size:clamp(42px,6vw,74px)}h2{font-size:clamp(28px,4vw,40px);margin-top:3rem}
+h3{margin-top:2rem}.scroll,pre{overflow:auto;margin:2rem 0}table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{text-align:left;padding:.8rem;border-bottom:1px solid #aebcaf;min-width:8rem}
+pre{background:#102f2b;color:#e1f8bf;padding:1.25rem;font-size:15px;border-radius:8px}
+@media print{header,footer{display:none}pre{white-space:pre-wrap;color:black}main{padding:0}}
+</style></head><body><header><a class="brand" href="./">AgentReliabilityBench</a><nav><a href="paper.html">Paper</a><a href="specification.html">Specification</a><a href="tools.html">CLI &amp; Action</a><a href="community.html">Contribute</a><a href="./#voice">Voice</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub ↗</a></nav></header><main><h1>One order, wrong worker</h1>
+<p><strong>Measuring execution integrity after AI agent cancellation</strong>
+Areeb Mianoor · Independent technical report · January 1, 2027
+<a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/v0.5.1">Source and data at v0.5.1</a> · <a href="https://areebmianoor.github.io/AgentReliabilityBench/specification.html">Proposed evaluation rules</a></p>
+<h2>Abstract</h2>
+<p>An agent dispatches an order. Its caller cancels, a replacement takes over, and the application finds one receipt. That receipt can conceal a stale write. In 10 forced handoffs using only a unique operation key, a worker that had lost ownership created the only receipt every time. Checking ownership inside the write transaction rejected the stale attempt in all 10 matched handoffs. Both policies ended with one row. We describe a test that distinguishes these outcomes and report how the recovery path changes model use.</p>
+<h2>1 · Question and related work</h2>
+<p>Does a duplicate check tell us whether an authorized worker completed a tool action? The distinction matters when reassignment revokes the previous worker's authority. Some applications deliberately allow an already dispatched request to finish. Our ownership rule applies to systems promising revocation at handoff.</p>
+<p><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Fencing tokens in distributed locking</a> address stale writers at the storage boundary. Li's <a href="https://arxiv.org/abs/2609.29095">LIMBO study</a> examines duplicate effects under uncertain tool outcomes. Our narrower contribution is a repeatable schedule that records the writer and the authorized owner together across two SDK adapters. We do not claim to have invented fencing or to compare model intelligence.</p>
+<h2>2 · Experimental design</h2>
+<p>The <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/conformance/live.py">runner</a> uses OpenAI Agents SDK 0.30.0 and Pydantic AI Slim 2.85.0. Both execute real orchestration with scripted model responses. A synthetic order uses one immutable key. Each trial starts with fresh SQLite state and two processes using separate connections.</p>
+<p>The design crosses two SDKs, two destination policies, seven schedules and five repetitions. The schedules are uninterrupted completion, cancellation inside the model, cancellation before dispatch, accepted work awaiting commit, committed work awaiting return, receipt lookup and receipt-directed answer recovery. The resulting 140 records are repeated executions of 28 conditions. Repeats measure consistency under a fixed schedule.</p>
+<p>In the decisive schedule the original worker acknowledges dispatch. The caller cancels, the tool cleans up, and ownership advances from 1 to 2. We let worker 1 reach the destination first. Both policies take the same SQLite write lock. One enforces uniqueness alone. The other also checks the current epoch before inserting. Each receipt records the attempt epoch and the owner in that transaction. The application explicitly starts recovery.</p>
+<h2>3 · What the receipt shows</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In-flight policy</th>
+<th style="text-align: right;">Trials</th>
+<th style="text-align: right;">One row</th>
+<th>Writer and owner</th>
+<th style="text-align: right;">Stale writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unique key</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>1 and 2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Unique key plus owner check</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>2 and 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 140 trials ended with one row. The 20 in-flight trials isolate the policy difference. When the first worker committed before transfer, its receipt recorded 1 and 1. That valid receipt would be misclassified if a verifier compared the writer to the later owner. An audit therefore needs ownership at commit.</p>
+<p>A separate <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/DELIVERY.md">PostgreSQL experiment</a> crossed five policies and five schedules with five repetitions each. In the lost-acknowledgment schedule an ownership check alone allowed two rows. Combining it with uniqueness left one. This is a separate experiment with a different workload.</p>
+<h2>4 · Recovery cost and a downstream control</h2>
+<p>Across 20 matched pairs, repeating the request after commit entered the scripted model 60 times. Verifying the receipt and starting a fresh answer step entered it 40 times. Both produced the same scripted answer. The second path skipped 20 tool invocations. It assumes a trusted matching receipt and a final answer that needs no additional tools. These counts include interrupted callbacks and cannot estimate token charges or latency.</p>
+<p>A separate <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/DELIVERY.md">Pipecat loopback study</a> illustrates why the observation point matters. In the partial disconnect case, the original revision delivered a phrase twice in five of five trials. The candidate revision delivered it once in five of five and surfaced a recoverable error. The difference was 960 ms of reference audio. No live call or listener assessment was involved.</p>
+<h2>5 · Threats to validity and falsification</h2>
+<p>These schedules deliberately let the old worker try first. They do not estimate how often that happens in production. Both adapters share a coordinator and storage implementation. The causal intervention is at the destination. The results do not establish a defect in either SDK. SQLite serializes writes and the experiment excludes network partitions, remote providers, clock drift and multi-host failover.</p>
+<p>The control matters. If disabling the ownership check leaves all fenced outcomes intact, the test has failed to exercise the intended boundary. If the original worker is allowed to commit before transfer, the expected verdict reverses. A new implementation should report both schedules, including failed or missing trials.</p>
+<h2>6 · Reproducibility and disclosure</h2>
+<p>Inspect <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/conformance/live.jsonl">140 records</a> and the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/conformance/verify_live.py">offline verifier</a>. From a clean checkout of current main, run <code>sh repro/run.sh</code> with Linux containers. The runner was added after v0.5.1. It compares fresh traces byte for byte and requires exactly ten changes in a second run with fencing disabled. <a href="https://github.com/AreebMianoor/AgentReliabilityBench/issues/new?template=reproduction.md">Report a mismatch</a>.</p>
+<p>All inputs were synthetic. AI assistance was used for engineering, analysis and writing. This is a project technical report. External reproduction and peer review remain pending.</p><p id="data"><a href="dataset.json">Dataset metadata</a> · <a href="citation.bib">Cite the paper</a></p></main>
+<footer><a href="./">All research</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/execution-integrity.md">View source</a><a href="community.html">Contribute</a></footer></body></html>

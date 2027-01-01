@@ -43,7 +43,7 @@ python3 -O conformance/verify_live.py
 git diff --check
 ```
 
-For SDK changes, commit locally and run `sh repro/run.sh`. It reads committed files only. If behavior changes intentionally, explain the mismatch and propose a separately versioned baseline. For transport changes follow [the Bun instructions](transport/README.md). For dashboard changes run `python3 community/build.py` and inspect the generated diff.
+For SDK changes, commit locally and run `sh repro/run.sh`. It reads committed files only. If behavior changes intentionally, explain the mismatch and propose a separately versioned baseline. For transport changes follow [the Bun instructions](transport/README.md). For dashboard and research page changes follow the [build instructions](community/monitoring.md) and inspect the generated diff.
 
 ## Submit and get credit
 
