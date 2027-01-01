@@ -6,7 +6,7 @@ A successful tool response tells you what the caller saw. To check what the cust
 
 **Customer question** · “I cancelled. Why is the appointment back?”
 
-A calendar may discard the cancellation when it deletes the row. In our [booking study](booking.html), the calendar that kept the last revision prevented every revival. A stricter check also caught writes made after the customer changed their mind but before the new request arrived.
+A calendar may discard the cancellation when it deletes the row. In our [booking study](https://areebmianoor.github.io/AgentReliabilityBench/booking.html), the calendar that kept the last revision prevented every revival. A stricter check also caught writes made after the customer changed their mind but before the new request arrived.
 
 **Release test** · Replay a delayed update after a cancellation. Check the calendar, then inspect any reminder or dispatch that left the queue. Count unexpected reinstatements separately from outdated messages.
 
@@ -22,7 +22,7 @@ A worker died after sending an order. Its replacement checked the destination, f
 
 **Customer question** · “Did the agent repeat itself or place the request twice?”
 
-In the [Pipecat recordings](./#voice), the receiver got 960 ms of repeated audio after a disconnect. The next turn succeeded in all 60 runs. Monitoring only the next turn would miss the problem. This recording alone says nothing about how many orders were placed.
+In the [Pipecat recordings](https://areebmianoor.github.io/AgentReliabilityBench/./#voice), the receiver got 960 ms of repeated audio after a disconnect. The next turn succeeded in all 60 runs. Monitoring only the next turn would miss the problem. This recording alone says nothing about how many orders were placed.
 
 **Release test** · Pair the audio trace with the order ledger. Count repeated phrases, duplicate effects and interrupted answers separately. [Review the patch](https://github.com/pipecat-ai/pipecat/pull/7754).
 
@@ -30,7 +30,7 @@ In the [Pipecat recordings](./#voice), the receiver got 960 ms of repeated audio
 
 **Customer question** · “Why do I have to explain the whole request again?”
 
-In a [separate comparison](paper.html), recovery using a confirmed receipt took 40 scripted model calls across 20 trials. Repeating the full request took 60. Call count alone cannot tell us what a customer paid or how long they waited.
+In a [separate comparison](https://areebmianoor.github.io/AgentReliabilityBench/paper.html), recovery using a confirmed receipt took 40 scripted model calls across 20 trials. Repeating the full request took 60. Call count alone cannot tell us what a customer paid or how long they waited.
 
 **Release test** · Preserve confirmed receipts. Measure repeated tool calls, completion time and billable tokens per resolved request. For answers based on updated documents, check whether the retriever sees both the edited document and an unchanged sibling. [LlamaIndex contribution](https://github.com/run-llama/llama_index/pull/25241).
 
@@ -48,4 +48,4 @@ Suppose a team manually confirms 30 revived bookings each month. If each takes 1
 
 This estimates staff time only. Subtract implementation and operating effort before making a business case. Inputs stay on this page.
 
-[Browse all datasets](data.html) · [Review the contribution record](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/UPSTREAM.md)
+[Browse all datasets](https://areebmianoor.github.io/AgentReliabilityBench/data.html) · [Review the contribution record](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/UPSTREAM.md)

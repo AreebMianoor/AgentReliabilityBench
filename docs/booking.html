@@ -17,7 +17,7 @@
 <nav aria-label="Main"><a href="data.html">Data</a><a href="booking.html" aria-current="page">Bookings</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
 <main id="main">
 <h1>Can a cancelled booking come back?</h1>
-<p>Yes. A calendar can delete a booking and forget that the customer cancelled it. A delayed request can then recreate it. In our test, saving the cancellation revision prevented that outcome across all 680 delivery schedules.</p>
+<p>Yes. A calendar can delete a booking and forget that the customer cancelled it. A delayed request can then recreate it. In our test, retaining the cancellation revision and rejecting older updates prevented that outcome across all 680 delivery schedules.</p>
 <p>Areeb Mianoor · January 2027 · Synthetic systems study</p>
 <h2>A customer moves an appointment, then cancels</h2>
 <p>A customer books 09:00, switches to 11:00 and cancels. The calendar receives 09:00, then the cancellation, then the delayed 11:00 update. Each message has its own unique ID. There is no duplicate for a retry filter to catch.</p>
@@ -92,7 +92,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Why did deleting the row do worse than deduplication alone?</strong> Suppose v2 arrives, then v1, then cancellation, then a retry of v1. Deduplication remembers applying v1. The version check rejected v1 on its first arrival, so there is no receipt for it. Deleting v3 removes the last guard against the retry. Inspect schedule <code>ABCbaca</code>.</p>
+<p><strong>Why did deleting the row do worse than deduplication alone?</strong> Suppose v2 arrives, then v1, then cancellation, then a retry of v1. The deduplication-only policy applies v1 on its first arrival and saves a receipt. After cancellation it ignores the retry, leaving the appointment cancelled. The delete policy initially rejects v1 because v2 is newer. That rejection creates no receipt. Cancellation removes the row and its version, so the retry of v1 now succeeds and brings back 09:00. Inspect schedule <code>ABCbaca</code>.</p>
 <p><strong>Why can a correct calendar still send the wrong signal?</strong> In 344 cancellation histories, keeping the highest delivered version allowed an outdated change before a newer request reached the calendar. A downstream consumer reacting to every accepted change would see it. A final snapshot hides that exposure. We counted writes, not messages delivered to customers.</p>
 <h2>Explore a history</h2>
 <p>Choose an event order, a final request and a calendar policy. The table reads saved SQLite results. A lost reply means the client will retry that revision. A write decision comes from the destination log.</p>
@@ -101,7 +101,7 @@
 <label>Final request <select id="ending"><option value="cancel">Cancel</option><option value="move">Move to 15:00</option></select></label>
 <label>Calendar policy <select id="policy"><option value="delete">Delete on cancellation</option><option value="dedupe">Ignore duplicates</option><option value="arrival">Apply every arrival</option><option value="watermark">Keep highest revision</option><option value="authority">Check latest request</option></select></label>
 <p id="verdict" aria-live="polite"></p>
-<div class="scroll" role="region" aria-label="Recorded steps" tabindex="0"><table class="trace"><thead><tr><th>Step</th><th>Decision</th><th>Calendar</th></tr></thead><tbody id="steps"></tbody></table></div>
+<div class="scroll" role="region" aria-label="Recorded steps" tabindex="0"><table><thead><tr><th>Step</th><th>Decision</th><th>Calendar</th></tr></thead><tbody id="steps"></tbody></table></div>
 </div>
 <p id="load">The full history explorer needs JavaScript. The downloadable files include every step.</p>
 <script defer src="explore.js"></script>

@@ -29,7 +29,7 @@ arb check sample.jsonl
 <p>Create a file named stale.jsonl with just this synthetic line.</p>
 <pre><code class="language-json">{&quot;operation&quot;:&quot;order-1&quot;,&quot;writer&quot;:1,&quot;owner&quot;:2}
 </code></pre>
-<p>Run <code>arb check stale.jsonl</code>. Expect one ownership mismatch, zero duplicates and exit 1. Change writer to 2 to test the passing case. Include the corrected row twice to test duplication. Exit 2 means invalid input. See the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/spec/receipts.schema.json">receipt schema</a> and <a href="https://areebmianoor.github.io/AgentReliabilityBench/specification.html">full rules</a>.</p>
+<p>Run <code>arb check stale.jsonl</code>. Expect one ownership mismatch, zero duplicates and exit 1. Change writer to 2 to test the passing case. Include the corrected row twice to test duplication. Exit 2 means invalid input. See the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/spec/receipts.schema.json">receipt schema</a> and <a href="specification.html">full rules</a>.</p>
 <h2>GitHub Action</h2>
 <p>Add these steps to a Linux job with Python 3.10+ and read-only contents permission. Supply a workspace-relative path to a synthetic receipt export. Use a reviewed full commit SHA for production pinning.</p>
 <pre><code class="language-yaml">permissions:

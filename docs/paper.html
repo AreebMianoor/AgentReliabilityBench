@@ -19,7 +19,7 @@
 <h1>One order, wrong worker</h1>
 <p><strong>Measuring execution integrity after AI agent cancellation</strong></p>
 <p>Areeb Mianoor · Independent technical report · January 1, 2027</p>
-<p><a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/v0.5.1">Source and data at v0.5.1</a> · <a href="https://areebmianoor.github.io/AgentReliabilityBench/specification.html">Proposed evaluation rules</a></p>
+<p><a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/v0.5.1">Source and data at v0.5.1</a> · <a href="specification.html">Proposed evaluation rules</a></p>
 <h2>Abstract</h2>
 <p>An agent dispatches an order. Its caller cancels, a replacement takes over, and the application finds one receipt. That receipt can conceal a stale write. In 10 forced handoffs using only a unique operation key, a worker that had lost ownership created the only receipt every time. Checking ownership inside the write transaction rejected the stale attempt in all 10 matched handoffs. Both policies ended with one row. We describe a test that distinguishes these outcomes and report how the recovery path changes model use.</p>
 <h2>1 · Question and related work</h2>

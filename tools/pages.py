@@ -1,5 +1,6 @@
 """Render trusted project Markdown using Markdown 3.8.2."""
 import json
+import re
 from pathlib import Path
 from html import escape
 
@@ -78,9 +79,10 @@ for slug, source, kind, title, description in pages:
     url = site+slug+".html"
     urls.append(url)
     body = markdown.markdown(Path(source).read_text(), extensions=["tables","fenced_code"])
-    if slug=="booking":
-        body = body.replace('<table><thead><tr><th>Step','<table class="trace"><thead><tr><th>Step').replace('</tbody></table></div>','</tbody></table>')
-    body = body.replace("<table>",'<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>').replace("</table>","</table></div>")
+    body = body.replace('href="'+site, 'href="')
+    body = re.sub(r"<table>\n.*?</table>", lambda match:
+                  '<div class="scroll" tabindex="0" role="region" aria-label="Results table">'+
+                  match.group()+'</div>', body, flags=re.S)
     head = meta(kind,url,title,headline=title,description=description,datePublished="2027-01-01",
                 isAccessibleForFree=True, **({"about":"AI agent cancellation and worker ownership", "associatedMedia":dataset["distribution"]} if slug=="paper" else {}))
     if slug=="data":

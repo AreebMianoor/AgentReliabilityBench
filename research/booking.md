@@ -1,6 +1,6 @@
 # Can a cancelled booking come back?
 
-Yes. A calendar can delete a booking and forget that the customer cancelled it. A delayed request can then recreate it. In our test, saving the cancellation revision prevented that outcome across all 680 delivery schedules.
+Yes. A calendar can delete a booking and forget that the customer cancelled it. A delayed request can then recreate it. In our test, retaining the cancellation revision and rejecting older updates prevented that outcome across all 680 delivery schedules.
 
 Areeb Mianoor · January 2027 · Synthetic systems study
 
@@ -28,7 +28,7 @@ Each row covers the same 680 schedules for a cancellation. A second set replaces
 | Keep the highest delivered revision, including cancellation | 0 | 0 | 344 |
 | Check the latest issued revision in the write transaction | 0 | 0 | 0 |
 
-**Why did deleting the row do worse than deduplication alone?** Suppose v2 arrives, then v1, then cancellation, then a retry of v1. Deduplication remembers applying v1. The version check rejected v1 on its first arrival, so there is no receipt for it. Deleting v3 removes the last guard against the retry. Inspect schedule `ABCbaca`.
+**Why did deleting the row do worse than deduplication alone?** Suppose v2 arrives, then v1, then cancellation, then a retry of v1. The deduplication-only policy applies v1 on its first arrival and saves a receipt. After cancellation it ignores the retry, leaving the appointment cancelled. The delete policy initially rejects v1 because v2 is newer. That rejection creates no receipt. Cancellation removes the row and its version, so the retry of v1 now succeeds and brings back 09:00. Inspect schedule `ABCbaca`.
 
 **Why can a correct calendar still send the wrong signal?** In 344 cancellation histories, keeping the highest delivered version allowed an outdated change before a newer request reached the calendar. A downstream consumer reacting to every accepted change would see it. A final snapshot hides that exposure. We counted writes, not messages delivered to customers.
 
@@ -64,7 +64,7 @@ The experiment uses a single synthetic booking, trusted increasing revisions and
 
 ## Data and reproduction
 
-[All SQLite histories](bookings.jsonl) · [HTTP controls](http-controls.jsonl) · [Summary CSV](booking-summary.csv) · [Code and data dictionary](https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/booking)
+[All SQLite histories](https://areebmianoor.github.io/AgentReliabilityBench/bookings.jsonl) · [HTTP controls](https://areebmianoor.github.io/AgentReliabilityBench/http-controls.jsonl) · [Summary CSV](https://areebmianoor.github.io/AgentReliabilityBench/booking-summary.csv) · [Code and data dictionary](https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/booking)
 
 From the repository root, using Python 3.12 with SQLite, run the following. The last command uses a local loopback port.
 
