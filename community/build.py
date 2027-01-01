@@ -82,6 +82,7 @@ def main():
                      f'<h3><a href="{REPO}/blob/main/community/{path}">{escape(title)}</a></h3>'
                      f'<p>{escape(lines[4])}</p><span>{escape(skills)}</span></article>')
     page = Template((ROOT / "page.html").read_text()).substitute(
+        header=(ROOT.parent / "tools/header.html").read_text().replace('href="community.html"', 'href="community.html" aria-current="page"'),
         repo=REPO, cards="\n".join(cards), **data)
     (ROOT.parent / "docs/community.html").write_text(page)
     (ROOT / "README.md").write_text((ROOT / "intro.md").read_text() + "\n" + "\n".join(links) + "\n")

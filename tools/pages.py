@@ -25,52 +25,59 @@ def meta(kind, url, title, **extra):
     return '<script type="application/ld+json">'+json.dumps(obj, ensure_ascii=False)+'</script>'
 
 
-home = docs / "index.html"
-text = home.read_text()
-start, end = "<!-- metadata -->", "<!-- end metadata -->"
-if start in text:
-    text = text.split(start)[0]+text.split(end)[1].lstrip("\n")
-metadata = (f'<link rel="canonical" href="{site}">\n'+
-            meta("SoftwareSourceCode", site, "AgentReliabilityBench", codeRepository=repo,
-                 programmingLanguage=["Python","TypeScript"], license="https://opensource.org/license/mit"))
-home.write_text(text.replace("<style>", start+metadata+end+"\n<style>"))
-css = text.split("<style>")[1].split("</style>")[0]
-nav = text.split("<header>")[1].split("</header>")[0].replace(
-    '<span class="brand">AgentReliabilityBench</span>', '<a class="brand" href="./">AgentReliabilityBench</a>'
-).replace('href="#voice"', 'href="./#voice"')
+def render(filename, title, description, body, metadata, source=""):
+    url = site + ("" if filename == "index.html" else filename)
+    nav = Path("tools/header.html").read_text().replace(
+        f'href="{filename}"', f'href="{filename}" aria-current="page"')
+    source_link = f'<a href="{repo}/blob/main/{source}">View source</a>' if source else '<a href="dataset.json">Dataset</a>'
+    html = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} | AgentReliabilityBench</title>
+<meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{url}">
+<link rel="stylesheet" href="site.css">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{url}">
+{metadata}
+</head><body>
+{nav}<main id="main">
+{body}
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a>{source_link}<a href="citation.bib">Cite the paper</a><a href="{repo}/blob/main/LICENSE">MIT license</a></footer>
+</body></html>
+"""
+    (docs / filename).write_text(html)
+
+
+desc = ("An AI agent can stop waiting while an order still goes through. "
+        "Compare 20 controlled handoffs and reproduce the results with two Python SDKs.")
+render("index.html", "Can an AI agent still write after cancellation?", desc,
+       Path("tools/home.html").read_text(),
+       meta("SoftwareSourceCode", site, "AgentReliabilityBench", description=desc,
+            codeRepository=repo, programmingLanguage=["Python","TypeScript"],
+            license="https://opensource.org/license/mit", isAccessibleForFree=True))
 pages = [
     ("paper", "research/execution-integrity.md", "ScholarlyArticle", "One order, wrong worker",
-     "A controlled study of cancellation, stale workers and receipt-directed recovery in OpenAI Agents SDK and Pydantic AI."),
+     "How a cancelled agent can still save an order. A controlled study of ownership checks in OpenAI Agents SDK and Pydantic AI."),
     ("specification", "spec/README.md", "TechArticle", "Agent Execution Integrity Specification v0.1",
-     "A proposed receipt profile for detecting duplicate committed effects and stale writers across agent handoffs."),
-    ("tools", "tools/guide.md", "TechArticle", "Test agent receipts with the CLI and GitHub Action",
-     "Install arb and validate synthetic agent receipts locally, in CI, in Claude Code or in Codex.")]
+     "Draft rules for checking whether a tool wrote twice or a worker lost permission before a write."),
+    ("tools", "tools/guide.md", "TechArticle", "Check agent receipts with the CLI and GitHub Action",
+     "Install arb, verify archived trials and check synthetic receipts locally, in CI, in Claude Code or in Codex.")]
 urls = [site, site+"community.html"]
-for slug, source, kind, title, desc in pages:
+for slug, source, kind, title, description in pages:
     url = site+slug+".html"
     urls.append(url)
     body = markdown.markdown(Path(source).read_text(), extensions=["tables","fenced_code"])
-    body = body.replace("<table>",'<div class="scroll"><table>').replace("</table>","</table></div>")
-    head = meta(kind,url,title,headline=title,description=desc,datePublished="2027-01-01")
+    body = body.replace("<table>",'<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>').replace("</table>","</table></div>")
+    head = meta(kind,url,title,headline=title,description=description,datePublished="2027-01-01",
+                isAccessibleForFree=True, **({"about":"AI agent cancellation and worker ownership", "associatedMedia":dataset["distribution"]} if slug=="paper" else {}))
     if slug == "paper":
         head += '<script type="application/ld+json">'+json.dumps(dataset,ensure_ascii=False)+'</script>'
-        head += f'<meta name="citation_title" content="{title}"><meta name="citation_author" content="Mianoor, Areeb"><meta name="citation_publication_date" content="2027/01/01">'
-        body += '<p id="data"><a href="dataset.json">Dataset metadata</a> · <a href="citation.bib">Cite the paper</a></p>'
-    page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} | AgentReliabilityBench</title>
-<meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}">
-{head}
-<style>{css}
-main{{max-width:760px;padding:4rem 0;line-height:1.7;overflow-wrap:anywhere}}
-h1{{font-size:clamp(42px,6vw,74px)}}h2{{font-size:clamp(28px,4vw,40px);margin-top:3rem}}
-h3{{margin-top:2rem}}.scroll,pre{{overflow:auto;margin:2rem 0}}table{{border-collapse:collapse;width:100%;font-size:16px}}
-td,th{{text-align:left;padding:.8rem;border-bottom:1px solid #aebcaf;min-width:8rem}}
-pre{{background:#102f2b;color:#e1f8bf;padding:1.25rem;font-size:15px;border-radius:8px}}
-@media print{{header,footer{{display:none}}pre{{white-space:pre-wrap;color:black}}main{{padding:0}}}}
-</style></head><body><header>{nav}</header><main>{body}</main>
-<footer><a href="./">All research</a><a href="{repo}/blob/main/{source}">View source</a><a href="community.html">Contribute</a></footer></body></html>
-"""
-    (docs / (slug+".html")).write_text(page)
+        head += f'<meta name="citation_title" content="{title}"><meta name="citation_author" content="Mianoor, Areeb"><meta name="citation_publication_date" content="2027/01/01"><meta name="citation_public_url" content="{url}">'
+        body += '<p id="data"><a href="dataset.json">Dataset metadata</a> · <a href="citation.bib">BibTeX</a></p>'
+    render(slug+".html",title,description,body,head,source)
 (docs/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)+"</urlset>\n")

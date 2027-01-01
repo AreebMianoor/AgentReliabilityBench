@@ -1,7 +1,9 @@
 # One order, wrong worker
 
 **Measuring execution integrity after AI agent cancellation**
+
 Areeb Mianoor · Independent technical report · January 1, 2027
+
 [Source and data at v0.5.1](https://github.com/AreebMianoor/AgentReliabilityBench/tree/v0.5.1) · [Proposed evaluation rules](https://areebmianoor.github.io/AgentReliabilityBench/specification.html)
 
 ## Abstract

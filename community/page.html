@@ -1,50 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Community · AgentReliabilityBench</title>
+<title>Contribute to AgentReliabilityBench | Independent results</title>
 <meta name="description" content="Track independent agent recovery reproductions, verified citations and public GitHub activity. Choose a synthetic engineering task.">
 <link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/community.html">
 <script defer src="metrics.js"></script>
-<style>
-*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f7f6ef;color:#142c28;font:17px/1.55 system-ui,sans-serif}
-header,footer,.actions,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
-header,footer{justify-content:space-between;padding:1.5rem 0;border-block:1px solid #bac6ba}
-a{color:#075e50;text-underline-offset:.2em}header a{font-weight:650}
-h1,h2{font:normal clamp(2.6rem,6vw,5.3rem)/1.02 Georgia;letter-spacing:-.035em;margin:.32em 0}
-h2{font-size:clamp(2rem,4vw,3.3rem)}h3{line-height:1.22;font-size:1.32rem;margin:.7rem 0}
-section{padding:clamp(2rem,5vw,4.3rem) 0}p{max-width:62ch}
-small,span{font:600 .8rem/1.5 monospace;color:#396157}small{text-transform:uppercase;letter-spacing:.08em}
-.actions{margin-top:2rem}.button,button{font:inherit;padding:.6rem 1rem;border-radius:2rem;border:1px solid #1b5146;cursor:pointer;color:#14463b;background:transparent}
-.button,button[aria-pressed=true]{background:#14463b;color:white;text-decoration:none}
-:focus-visible{outline:3px solid #bc511f;outline-offset:4px}
-.stats,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
-.stats{background:#153c33;color:#fafaf0;padding:2rem;border-radius:1rem}
-strong{display:block;font:normal 3.25rem Georgia;color:#d7efa8}
-article{border-top:2px solid #94aa97;padding:1.2rem 0}article p{font-size:1rem}
-.filters{margin:1.5rem 0;gap:.5rem}button{font-size:.92rem}
-[hidden]{display:none}ul{padding-left:1.2rem}code{overflow-wrap:anywhere}
-</style>
-<header><a href="index.html">← AgentReliabilityBench</a><a href="$repo/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></header>
-<main>
-<section><small>Community / Reproduction lab</small>
-<h1>Can you reproduce<br>the handoff?</h1>
-<p>One order survives. Which worker wrote it? Run two SDKs on your machine, then remove the ownership check and see which ten traces change.</p>
-<p>From a clean checkout of main, run <code>sh repro/run.sh</code> with Docker.</p>
-<div class="actions"><a class="button" href="$repo/blob/main/repro/README.md">Run the experiment</a><a href="$repo/issues/new?template=reproduction.md">Report a result ↗</a></div></section>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AgentReliabilityBench contributions and independent results","url":"https://areebmianoor.github.io/AgentReliabilityBench/community.html"}</script>
+</head><body>
+$header
+<main id="main">
+<section><h1>Reproduce the handoff</h1>
+<p>Run the test on your machine. Did all 140 trials match? Did ten results change when the ownership check was removed?</p>
+<p>Run <code>sh repro/run.sh</code> in a clean checkout of main with Docker.</p>
+<div class="actions"><a href="$repo/blob/main/repro/README.md">Setup instructions</a><a href="$repo/issues/new?template=reproduction.md">Report a result</a><a href="$repo/blob/main/CONTRIBUTING.md">Contribution guide</a></div></section>
+<section><h2>Independent results</h2>
 <div class="stats">
 <div><strong>$people</strong>Credited external contributors</div>
 <div><strong>$matches</strong>Independent matches</div>
 <div><strong>$differences</strong>Confirmed discrepancies</div>
 </div>
-<section><small>Reviewed through $updated</small><h2>Evidence and credit</h2>
+<small>Reviewed through $updated</small>
 <ul>$entries</ul><p>Maintained by <a href="https://github.com/AreebMianoor">Areeb Mianoor</a>. The counts exclude maintainer runs. We count public handles once and reports individually. <a href="$repo/tree/main/community">Review criteria and records</a></p></section>
-<section id="adoption"><small>Adoption and citations</small><h2>Who is using the work?</h2>
+<section id="adoption"><h2>GitHub activity and citations</h2>
 <div class="stats">$metrics<div><strong>$citation_count</strong>Verified external citations</div></div>
 <p id="observed">GitHub counts recorded $observed</p>
 <p>Stars, forks and watchers measure public interest. The report count above tracks verified independent runs. Citation entries are reviewed manually and may be incomplete.</p><ul>$references</ul>
 <a href="$repo/blob/main/community/monitoring.md">How we count references</a> · <a href="$repo/blob/main/community/discussions.md">Discussion proposals</a></section>
-<section><small>Eight engineering briefs</small><h2>Pick a question</h2>
+<section><h2>Open research questions</h2>
 <p>These are proposals. Search the brief ID in <a href="$repo/issues">GitHub issues</a> before starting to avoid duplicate work.</p>
 <div class="filters" hidden role="group" aria-label="Filter briefs">
 <button aria-pressed="true">All</button><button aria-pressed="false">First run</button><button aria-pressed="false">Adapter</button><button aria-pressed="false">Measurement</button><button aria-pressed="false">Systems</button></div>
@@ -67,4 +51,4 @@ for(const button of buttons) button.onclick=()=>{
 }
 filters.hidden=false
 </script>
-</html>
+</body></html>

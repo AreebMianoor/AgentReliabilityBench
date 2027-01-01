@@ -46,8 +46,15 @@ class Site(unittest.TestCase):
             pages[path.name] = parser
             self.assertEqual(len(parser.canonical), 1)
             self.assertIn(parser.canonical[0], urls)
-            if path.name != "community.html":
-                self.assertGreater(parser.used, 0)
+            self.assertGreater(parser.used, 0)
+            html = path.read_text()
+            self.assertEqual(html.count("<h1>"), 1)
+            self.assertEqual(html.count('<meta name="description"'), 1)
+            self.assertIn('site.css', parser.links)
+            self.assertIn('main', parser.ids)
+            self.assertEqual(html.count('aria-current="page"'), int(path.name != "index.html"))
+            expected = "" if path.name == "index.html" else path.name
+            self.assertEqual(parser.canonical[0], "https://areebmianoor.github.io/AgentReliabilityBench/" + expected)
         self.assertEqual(len(urls), len(pages))
         for name, page in pages.items():
             for link in page.links:
@@ -61,3 +68,12 @@ class Site(unittest.TestCase):
                 self.assertTrue((root/path).is_file(), link)
                 if parsed.fragment:
                     self.assertIn(parsed.fragment, pages[path].ids)
+
+    def test_handoff_summary(self):
+        home = Path("docs/index.html").read_text()
+        self.assertEqual(home.count("<i></i>"), 20)
+        self.assertIn("10 of 10", home)
+        self.assertIn("0 of 10", home)
+        self.assertIn("140 archived trials", home)
+        self.assertTrue(Path("repro/run.sh").is_file())
+        self.assertNotIn("clone --branch v0.5.1", home)

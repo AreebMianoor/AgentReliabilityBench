@@ -1,0 +1,33 @@
+<section>
+<p class="by">Research by <a href="https://github.com/AreebMianoor">Areeb Mianoor</a> · January 1, 2027</p>
+<h1>Can an AI agent still write after cancellation?</h1>
+<p class="lead">Yes. An agent can stop waiting for a reply while the order it sent still goes through.</p>
+<p>We reassigned an order while the first worker was still processing it. A unique ID prevented duplicates. To stop the first worker from saving the order, the database also had to check who owned it.</p>
+<figure class="results">
+<figcaption>Orders saved by the former owner</figcaption>
+<div class="row">Unique order ID only<span class="dots full" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>10 of 10</strong></div>
+<div class="row">Unique ID and ownership check<span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>0 of 10</strong></div>
+</figure>
+<p class="note">Each dot represents one forced handoff. These 20 trials used the OpenAI Agents SDK and Pydantic AI with scripted responses. The timing was deliberate, so the results tell us what can happen, not how often it happens in production.</p>
+<div class="actions"><a href="paper.html">Read the paper</a><a href="#rerun">Run the experiment</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/conformance/live.jsonl">View all 140 trials</a></div>
+<details><summary>What happened to the order?</summary>
+<ol><li>Worker 1 sent the order. The caller cancelled while the order was still in flight.</li><li>Worker 2 took over. Worker 1 reached the database first.</li><li id="old">With only a unique ID, the database accepted the order from worker 1. Worker 2 found the receipt and stopped.</li><li id="new">With the ownership check, the database rejected worker 1. Worker 2 saved the order.</li></ol>
+<p>Both runs ended with one order. The receipt had to identify the writer and the owner at that instant to tell the outcomes apart.</p></details>
+</section>
+<section id="rerun"><h2>Reproduce the result</h2>
+<p>AgentReliabilityBench is an open-source test suite for AI agent cancellation, retries and recovery. With Git, a POSIX shell and Docker running Linux containers, run these commands in a new directory.</p>
+<pre><code>git clone https://github.com/AreebMianoor/AgentReliabilityBench.git
+cd AgentReliabilityBench
+sh repro/run.sh</code></pre>
+<p>The first run should match all 140 archived trials. The second run removes the ownership check. The verifier should flag ten changed trials. <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/repro/README.md">See the setup and expected output</a>.</p>
+<p id="reference">To test your own synthetic records, use the <a href="tools.html">command-line tool or GitHub Action</a>. The <a href="specification.html">draft specification</a> defines what a receipt must contain.</p></section>
+<section id="voice"><h2>Can a retry repeat part of a voice reply?</h2>
+<p>In a separate Pipecat test, we cut the connection mid-reply. The listener heard the first 960 milliseconds twice in all five trials. With the proposed change, the phrase played once in each trial.</p>
+<div class="listen"><figure><figcaption>Original · repeated phrase</figcaption><audio controls preload="none" aria-label="Original reply" src="before-partial.wav"></audio></figure>
+<figure><figcaption>Proposed change · one playback</figcaption><audio controls preload="none" aria-label="Reply with proposed change" src="patched-partial.wav"></audio></figure></div>
+<a href="https://github.com/pipecat-ai/pipecat/pull/7754">Review the Pipecat patch</a></section>
+<section id="research"><h2>Further reading</h2>
+<ul><li><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/research/exactly-once-wrong-worker.md">Exactly Once, Wrong Worker</a></li>
+<li><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/research/when-an-agent-stops-waiting.md">What Happens When an AI Agent Stops Waiting?</a></li>
+<li><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.1/transport/README.md">How a shorter timeout can cut off a successful OpenCode response</a></li></ul>
+<p><a href="community.html#adoption">Independent results and citations</a></p></section>
