@@ -1,0 +1,31 @@
+name: Transaction integrity gate
+description: Validate synthetic settlement traces offline and enforce an optional sandbox report
+inputs:
+  trace:
+    description: Workspace-relative JSONL adapter output
+    required: true
+  max-tokens:
+    description: Optional aggregate token ceiling
+    default: ""
+  guests:
+    description: Optional required two-VM JSONL output
+    default: ""
+  sandbox:
+    description: Optional required Stripe sandbox evidence path
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TRACE: ${{ inputs.trace }}
+        LIMIT: ${{ inputs.max-tokens }}
+        GUESTS: ${{ inputs.guests }}
+        SANDBOX: ${{ inputs.sandbox }}
+      run: |
+        set -eu
+        args=(--workspace-only)
+        if [[ -n "$LIMIT" ]]; then args+=("--max-tokens=$LIMIT"); fi
+        if [[ -n "$GUESTS" ]]; then args+=("--require-guests=$GUESTS"); fi
+        if [[ -n "$SANDBOX" ]]; then args+=("--require-sandbox=$SANDBOX"); fi
+        python3 -I "$GITHUB_ACTION_PATH/gate.py" "${args[@]}" -- "$TRACE"

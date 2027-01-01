@@ -1,0 +1,2 @@
+{"policy": "commit", "link": ["online", "blocked", "online"], "client_exit": 137, "rows": 2, "retry_ack": true}
+{"policy": "commit-once", "link": ["online", "blocked", "online"], "client_exit": 137, "rows": 1, "retry_ack": true}

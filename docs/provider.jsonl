@@ -1,0 +1,6 @@
+{"sdk": "openai", "case": "replay", "requests": 2, "model_calls": 4, "provider": "stripe-mock", "identity_check": "unassessed"}
+{"sdk": "openai", "case": "new_operation", "requests": 2, "model_calls": 4, "provider": "stripe-mock", "identity_check": "unassessed"}
+{"sdk": "openai", "case": "receipt", "requests": 1, "model_calls": 3, "provider": "stripe-mock", "identity_check": "unassessed"}
+{"sdk": "pydantic", "case": "replay", "requests": 2, "model_calls": 4, "provider": "stripe-mock", "identity_check": "unassessed"}
+{"sdk": "pydantic", "case": "new_operation", "requests": 2, "model_calls": 4, "provider": "stripe-mock", "identity_check": "unassessed"}
+{"sdk": "pydantic", "case": "receipt", "requests": 1, "model_calls": 3, "provider": "stripe-mock", "identity_check": "unassessed"}

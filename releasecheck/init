@@ -1,0 +1,64 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+export PATH=/bin
+set -e
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+insmod /failover.ko
+insmod /net_failover.ko
+insmod /virtio_net.ko
+ip addr add 10.77.0.$node/24 dev eth0
+ip link set eth0 up
+echo READY-$node
+while read -r command; do
+ case "$command" in
+ listen)
+   rm -f /reply /request
+   mkfifo /reply
+   exec 3<>/reply
+   nc -l -p 9010 <&3 >/request &
+   listener=$!
+   sleep .2
+   echo LISTENING ;;
+ send)
+   echo order7 | nc 10.77.0.1 9010 > /ack &
+   client=$!
+   echo SENT ;;
+ commit*)
+   until grep -qx order7 /request; do sleep .05; done
+   if [ "$command" = commit-once ]; then
+      mkdir /key 2>/dev/null && echo order7 >> /rows || test -d /key
+   else
+      echo order7 >> /rows
+   fi
+   echo ROWS-$(wc -l </rows) ;;
+ cut)
+   ip link set eth0 down
+   echo PARTITION ;;
+ probe)
+   if ping -c 1 -W 1 10.77.0.1 >/dev/null 2>&1; then echo ONLINE; else echo BLOCKED; fi ;;
+ kill)
+   test ! -s /ack
+   kill -9 "$client"
+   wait "$client" || test $? = 137
+   echo KILLED ;;
+ stop)
+   kill "$listener" 2>/dev/null || true
+   wait "$listener" || true
+   exec 3>&-
+   echo STOPPED ;;
+ heal)
+   ip link set eth0 up
+   echo HEALED ;;
+ ack)
+   echo saved >&3
+   echo REPLIED ;;
+ confirm)
+   until grep -qx saved /ack; do sleep .05; done
+   echo CONFIRMED ;;
+ reset)
+   rm -rf /key /rows
+   echo RESET ;;
+ esac
+done
