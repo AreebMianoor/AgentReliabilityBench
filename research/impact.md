@@ -2,6 +2,10 @@
 
 A successful tool response tells you what the caller saw. To check what the customer got, compare that response with the record at the destination.
 
+## Checkout and refunds
+
+A correct ledger can hide a message sent after permission was withdrawn. [Compare four recovery policies](https://areebmianoor.github.io/AgentReliabilityBench/settlement.html) and run the 32-case checker against a synthetic export.
+
 ## Booking and dispatch
 
 **Customer question** · “I cancelled. Why is the appointment back?”

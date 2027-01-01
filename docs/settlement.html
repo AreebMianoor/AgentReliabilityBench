@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a correct payment still produce a false confirmation? | AgentReliabilityBench</title>
+<meta name="description" content="Test duplicate refunds, ownership changes, revoked notifications, premature voice confirmations and recovery budgets.">
+<link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/settlement.html">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can a correct payment still produce a false confirmation?">
+<meta property="og:description" content="Test duplicate refunds, ownership changes, revoked notifications, premature voice confirmations and recovery budgets.">
+<meta property="og:url" content="https://areebmianoor.github.io/AgentReliabilityBench/settlement.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/settlement.html", "name": "Can a correct payment still produce a false confirmation?", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "Can a correct payment still produce a false confirmation?", "description": "Test duplicate refunds, ownership changes, revoked notifications, premature voice confirmations and recovery budgets.", "datePublished": "2027-01-01", "isAccessibleForFree": true}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">AgentReliabilityBench</a>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="settlement.html" aria-current="page">Payments</a><a href="booking.html">Bookings</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<main id="main">
+<h1>Can a correct payment still produce a false confirmation?</h1>
+<p>Yes. In a synthetic checkout test, the database recorded every charge and refund correctly under a policy that checked ownership and prevented duplicates. The same policy failed 20 of 32 cases when we also checked the notification and voice channels.</p>
+<p>Areeb Mianoor · January 2027 · Local systems experiment</p>
+<h2>What a customer could experience</h2>
+<p>Imagine a pickup order. In this fixture a successful charge makes the order ready immediately. A rejected charge leaves it unready. The agent plays “Your order is ready” before the destination replies. The charge then fails. The ledger correctly shows zero charges, yet the receiver already has a complete confirmation.</p>
+<p><audio controls preload="none" aria-label="Synthetic order confirmation" src="order-ready.wav"></audio></p>
+<p>The clip is the synthetic reference phrase used in the test. The receiver compares every byte with that reference. We do not measure human comprehension, real calls or live payment processing.</p>
+<h2>What the ledger missed</h2>
+<p>Each policy faces the same 32 cases. A case fails if any expected entry, amount, owner, delivery count, permission or confirmation timing is wrong. The columns overlap.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Wrong entry count</th>
+<th style="text-align: right;">Wrong owner</th>
+<th style="text-align: right;">Any failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retry every operation</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>One entry per operation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Also check ownership</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Also verify delivery and recover from a receipt</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third policy failed six retry cases, six permission withdrawals and eight early confirmations. In two early cases the charge or refund was declined. In the other six an eventual success hid the premature message. A final database query would miss both kinds of mistake.</p>
+<p>In a separate race, two worker processes competed to refund 25 synthetic units. With uniqueness alone, the former owner won <strong>5 of 20</strong> races in the archived run. Both ownership-aware policies admitted only the new worker in all 20 races each. The winner depends on scheduling. These counts cannot predict incident rates.</p>
+<h2>How much recovery work could a receipt avoid?</h2>
+<p>The fixture assigns every scripted attempt 1,200 input tokens and 80 output tokens. When a committed receipt survived a missing acknowledgement, the verified policy skipped the second attempt in eight cases.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Across 32 cases</th>
+<th style="text-align: right;">Full retry</th>
+<th style="text-align: right;">Receipt recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scripted model calls</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Input tokens</td>
+<td style="text-align: right;">76,800</td>
+<td style="text-align: right;">67,200</td>
+</tr>
+<tr>
+<td>Output tokens</td>
+<td style="text-align: right;">5,120</td>
+<td style="text-align: right;">4,480</td>
+</tr>
+</tbody>
+</table></div>
+<p>That saves 9,600 input and 640 output tokens under these assumptions. At illustrative prices of $2 and $8 per million respectively, the difference is $0.02432 per 32-case batch. No model ran or incurred charges. Receipt lookup, storage and engineering costs are excluded. Use your adapter’s own usage records before estimating savings.</p>
+<h2>How to test your own system</h2>
+<p>Export one synthetic record per case. Measure writes at the destination, notifications at the receiving boundary and voice at the audio sink. Run the offline checker from a checkout with Python 3.12.</p>
+<pre><code class="language-sh">python -m settlement.check settlement/verified.jsonl --max-tokens 71680
+python -m settlement.check settlement/blind.jsonl
+</code></pre>
+<p>Expect exit 0 and then exit 1. Missing or malformed evidence returns 2. <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/settlement">Read the adapter contract</a> before substituting your own JSONL.</p>
+<h2>What the tests cover</h2>
+<p>Two local Python processes use separate SQLite connections. A transaction reads the owner and writes the signed amount. The deterministic schedules model a lost acknowledgement, either worker arriving first after reassignment, and a decline. Each crosses charge or refund with normal delivery, retry, permission withdrawal or early confirmation. Eighty additional races release both workers from a barrier.</p>
+<p>The same caller handles notification and speech delivery. It records notifications in memory and sends audio through a local socket pair. A delivery retry repeats a complete phrase. This does not cover partial audio, a crash between sending and recording delivery, or distributed consensus. See the <a href="index.html#voice">Pipecat interruption experiment</a> for partial speech.</p>
+<p>The experiment isolates one authorized operation at a time. It does not validate refund eligibility, account balances, external processors or regulatory compliance. A passing export cannot prove its own completeness. The reference policy is a test control, not production payment software.</p>
+<p><a href="settlement.jsonl">128 controlled histories</a> · <a href="settlement-races.jsonl">80 race records</a> · <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/settlement">Source and tests</a></p>
+<p>Implementation and writing used AI assistance. External replication is pending.</p>
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/settlement.md">View source</a><a href="citation.bib">Cite the paper</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/LICENSE">MIT license</a></footer>
+</body></html>

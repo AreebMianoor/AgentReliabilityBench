@@ -22,6 +22,10 @@ Create a file named stale.jsonl with just this synthetic line.
 
 Run `arb check stale.jsonl`. Expect one ownership mismatch, zero duplicates and exit 1. Change writer to 2 to test the passing case. Include the corrected row twice to test duplication. Exit 2 means invalid input. See the [receipt schema](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/spec/receipts.schema.json) and [full rules](https://areebmianoor.github.io/AgentReliabilityBench/specification.html).
 
+## Check payments and customer confirmations
+
+From the repository root run `python -m settlement.check settlement/verified.jsonl`. This separate checkout tool validates a complete 32-case synthetic adapter export. [Study and instructions](https://areebmianoor.github.io/AgentReliabilityBench/settlement.html).
+
 ## GitHub Action
 
 Add these steps to a Linux job with Python 3.10+ and read-only contents permission. Supply a workspace-relative path to a synthetic receipt export. Use a reviewed full commit SHA for production pinning.

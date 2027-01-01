@@ -1,5 +1,33 @@
 [
   {
+    "name": "Charge and refund recovery with voice and notification evidence",
+    "path": "docs/settlement.jsonl",
+    "records": 128,
+    "bytes": 26685,
+    "sha256": "a66785266b46ba84b784ede5169bdeffe6c027bad44253095bbc68ff8c2e9675",
+    "fields": [
+      "events",
+      "id",
+      "ledger",
+      "notices",
+      "policy",
+      "usage",
+      "voice"
+    ]
+  },
+  {
+    "name": "Two-process refund races",
+    "path": "docs/settlement-races.jsonl",
+    "records": 80,
+    "bytes": 5320,
+    "sha256": "d5922987cab1ced3b024c81d576d9c55728b1db6ae4574eff84b73ed6790d887",
+    "fields": [
+      "attempt",
+      "ledger",
+      "policy"
+    ]
+  },
+  {
     "name": "Booking changes and cancellations",
     "path": "docs/bookings.jsonl",
     "records": 6800,

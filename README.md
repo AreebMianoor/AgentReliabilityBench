@@ -4,6 +4,12 @@
 
 [Contribute](CONTRIBUTING.md) · [Choose a starter brief](community/README.md) · [Reproduce in Docker](repro/README.md) · [Community dashboard](https://areebmianoor.github.io/AgentReliabilityBench/community.html)
 
+## Can a correct payment still produce a false confirmation?
+
+[Study](https://areebmianoor.github.io/AgentReliabilityBench/settlement.html) · [Test your own synthetic adapter](settlement/README.md) · [128 traces](docs/settlement.jsonl) · [80 races](docs/settlement-races.jsonl)
+
+The ownership check protected the ledger. Twenty of 32 cases still failed once we examined delivery timing, permission and retries.
+
 ## Can a cancelled appointment come back?
 
 Across 680 synthetic cancellation histories, deleting a booking and its version allowed 344 revivals. Keeping the cancellation revision prevented all of them, but 344 histories still contained an outdated write. Checking the latest issued revision at commit prevented those too.

@@ -1,0 +1,80 @@
+{"policy": "blind", "attempt": 0, "ledger": [[1, 2, -2500], [2, 2, -2500]]}
+{"policy": "blind", "attempt": 1, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 2, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 3, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 4, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 5, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 6, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 7, "ledger": [[1, 2, -2500], [2, 2, -2500]]}
+{"policy": "blind", "attempt": 8, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 9, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 10, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 11, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 12, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 13, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 14, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 15, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 16, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 17, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 18, "ledger": [[2, 2, -2500], [1, 2, -2500]]}
+{"policy": "blind", "attempt": 19, "ledger": [[1, 2, -2500], [2, 2, -2500]]}
+{"policy": "unique", "attempt": 0, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 1, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 2, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 3, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 4, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 5, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 6, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 7, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 8, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 9, "ledger": [[1, 2, -2500]]}
+{"policy": "unique", "attempt": 10, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 11, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 12, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 13, "ledger": [[1, 2, -2500]]}
+{"policy": "unique", "attempt": 14, "ledger": [[1, 2, -2500]]}
+{"policy": "unique", "attempt": 15, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 16, "ledger": [[1, 2, -2500]]}
+{"policy": "unique", "attempt": 17, "ledger": [[2, 2, -2500]]}
+{"policy": "unique", "attempt": 18, "ledger": [[1, 2, -2500]]}
+{"policy": "unique", "attempt": 19, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 0, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 1, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 2, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 3, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 4, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 5, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 6, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 7, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 8, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 9, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 10, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 11, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 12, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 13, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 14, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 15, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 16, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 17, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 18, "ledger": [[2, 2, -2500]]}
+{"policy": "fenced", "attempt": 19, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 0, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 1, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 2, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 3, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 4, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 5, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 6, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 7, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 8, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 9, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 10, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 11, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 12, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 13, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 14, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 15, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 16, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 17, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 18, "ledger": [[2, 2, -2500]]}
+{"policy": "verified", "attempt": 19, "ledger": [[2, 2, -2500]]}

@@ -29,4 +29,4 @@ assert.match(cells.hours.textContent,/Enter valid/)
 document.querySelectorAll=()=>JSON.parse(read("catalog.json")).map(r=>({textContent:r.name}))
 cells.query={value:"pipecat"}
 runInNewContext(read("filter.js"),{document})
-assert.equal(cells.matches.textContent,"2 of 19 files")
+assert.equal(cells.matches.textContent,"2 of 21 files")
