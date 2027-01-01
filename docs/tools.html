@@ -34,11 +34,12 @@ steps:
   - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
     with:
       persist-credentials: false
-  - uses: AreebMianoor/AgentReliabilityBench@759f06ccc2c72a3080c2453e06bcba8f23320454
+  - uses: AreebMianoor/AgentReliabilityBench@f670fe1523335f7dba4f694176933c223cca70fc
     with:
       receipts: test-results/receipts.jsonl
 </code></pre>
 <p>The action fails on a violation or unreadable input. It cannot detect a missing operation, establish that your producer tells the truth or prevent a write. It requires no credentials for the check.</p>
 <h2>Claude Code and Codex</h2>
-<p>Install the CLI first. For another trusted project, review and copy the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.claude/skills/arb-check">Claude Code folder</a> into <code>.claude/skills/arb-check</code> or the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.agents/skills/arb-check">Codex folder</a> into <code>.agents/skills/arb-check</code>. In a fresh session invoke <code>/arb-check</code> in Claude Code or <code>$arb-check</code> in Codex with a synthetic file path. Report only aggregate results. Both skills use the same CLI.</p></main>
+<p>Install the CLI first. For another trusted project, review and copy the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.claude/skills/arb-check">Claude Code folder</a> into <code>.claude/skills/arb-check</code> or the <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.agents/skills/arb-check">Codex folder</a> into <code>.agents/skills/arb-check</code>. In a fresh session invoke <code>/arb-check</code> in Claude Code or <code>$arb-check</code> in Codex with a synthetic file path. Report only aggregate results. Both skills use the same CLI.</p>
+<p><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/tools/receipts.workflow.yml">Repository CI example</a> exercises this project in a checkout of AgentReliabilityBench. It is an inactive template.</p></main>
 <footer><a href="./">All research</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/tools/guide.md">View source</a><a href="community.html">Contribute</a></footer></body></html>

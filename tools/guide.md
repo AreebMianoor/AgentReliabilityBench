@@ -33,7 +33,7 @@ steps:
   - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
     with:
       persist-credentials: false
-  - uses: AreebMianoor/AgentReliabilityBench@759f06ccc2c72a3080c2453e06bcba8f23320454
+  - uses: AreebMianoor/AgentReliabilityBench@f670fe1523335f7dba4f694176933c223cca70fc
     with:
       receipts: test-results/receipts.jsonl
 ```
@@ -43,3 +43,5 @@ The action fails on a violation or unreadable input. It cannot detect a missing 
 ## Claude Code and Codex
 
 Install the CLI first. For another trusted project, review and copy the [Claude Code folder](https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.claude/skills/arb-check) into `.claude/skills/arb-check` or the [Codex folder](https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/.agents/skills/arb-check) into `.agents/skills/arb-check`. In a fresh session invoke `/arb-check` in Claude Code or `$arb-check` in Codex with a synthetic file path. Report only aggregate results. Both skills use the same CLI.
+
+[Repository CI example](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/tools/receipts.workflow.yml) exercises this project in a checkout of AgentReliabilityBench. It is an inactive template.
