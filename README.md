@@ -4,6 +4,12 @@
 
 [Contribute](CONTRIBUTING.md) · [Choose a starter brief](community/README.md) · [Reproduce in Docker](repro/README.md) · [Community dashboard](https://areebmianoor.github.io/AgentReliabilityBench/community.html)
 
+## Can a cancelled appointment come back?
+
+Across 680 synthetic cancellation histories, deleting a booking and its version allowed 344 revivals. Keeping the cancellation revision prevented all of them, but 344 histories still contained an outdated write. Checking the latest issued revision at commit prevented those too.
+
+[Explore 6,800 histories](https://areebmianoor.github.io/AgentReliabilityBench/booking.html) · [Run the controls](booking/README.md) · [Search datasets](https://areebmianoor.github.io/AgentReliabilityBench/data.html) · [Customer impact](https://areebmianoor.github.io/AgentReliabilityBench/impact.html)
+
 ## Agent Recovery Conformance · v0.5.1
 
 After a cancelled tool cleaned up, a worker it had already dispatched could still write. Both SDKs propagated cancellation. In all 10 forced handoffs with a unique key alone, the obsolete worker created the only receipt. Checking ownership inside the transaction rejected every stale attempt.

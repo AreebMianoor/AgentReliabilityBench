@@ -1,0 +1,11 @@
+ending,policy,schedules,wrong_final,any_stale,any_repeat,correct_final_with_stale
+cancel,arrival,680,370,672,665,302
+cancel,dedupe,680,287,614,0,327
+cancel,delete,680,344,553,0,209
+cancel,watermark,680,0,344,0,344
+cancel,authority,680,0,0,0,0
+move,arrival,680,370,672,665,302
+move,dedupe,680,287,614,0,327
+move,delete,680,0,344,0,344
+move,watermark,680,0,344,0,344
+move,authority,680,0,0,0,0

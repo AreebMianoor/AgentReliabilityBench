@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a cancelled booking come back? | AgentReliabilityBench</title>
+<meta name="description" content="Explore 680 event orders across five calendar policies. Compare retries, cancellation records and revision checks.">
+<link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/booking.html">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can a cancelled booking come back?">
+<meta property="og:description" content="Explore 680 event orders across five calendar policies. Compare retries, cancellation records and revision checks.">
+<meta property="og:url" content="https://areebmianoor.github.io/AgentReliabilityBench/booking.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/booking.html", "name": "Can a cancelled booking come back?", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "Can a cancelled booking come back?", "description": "Explore 680 event orders across five calendar policies. Compare retries, cancellation records and revision checks.", "datePublished": "2027-01-01", "isAccessibleForFree": true}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">AgentReliabilityBench</a>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="booking.html" aria-current="page">Bookings</a><a href="impact.html">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<main id="main">
+<h1>Can a cancelled booking come back?</h1>
+<p>Yes. A calendar can delete a booking and forget that the customer cancelled it. A delayed request can then recreate it. In our test, saving the cancellation revision prevented that outcome across all 680 delivery schedules.</p>
+<p>Areeb Mianoor · January 2027 · Synthetic systems study</p>
+<h2>A customer moves an appointment, then cancels</h2>
+<p>A customer books 09:00, switches to 11:00 and cancels. The calendar receives 09:00, then the cancellation, then the delayed 11:00 update. Each message has its own unique ID. There is no duplicate for a retry filter to catch.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Calendar receives</th>
+<th>Delete the row</th>
+<th>Keep a cancellation record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Book 09:00 (v1)</td>
+<td>09:00</td>
+<td>09:00</td>
+</tr>
+<tr>
+<td>Cancel (v3)</td>
+<td>Empty</td>
+<td>Cancelled at v3</td>
+</tr>
+<tr>
+<td>Move to 11:00 (v2)</td>
+<td><strong>11:00</strong></td>
+<td><strong>Still cancelled</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>An unexpected reminder, a blocked slot and a support call are plausible consequences. We measured only the saved booking and its write history. No reminders went out.</p>
+<h2>Which controls worked?</h2>
+<p>Each row covers the same 680 schedules for a cancellation. A second set replaces cancellation with a final move to 15:00. Counts are schedules with at least one failure of the indicated kind.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>
+<thead>
+<tr>
+<th>Calendar policy</th>
+<th style="text-align: right;">Wrong after cancellation</th>
+<th style="text-align: right;">Wrong after final move</th>
+<th style="text-align: right;">Outdated write during cancellation history</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply every arrival</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">672</td>
+</tr>
+<tr>
+<td>Ignore duplicate revisions</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">614</td>
+</tr>
+<tr>
+<td>Reject older versions but delete on cancellation</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">553</td>
+</tr>
+<tr>
+<td>Keep the highest delivered revision, including cancellation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">344</td>
+</tr>
+<tr>
+<td>Check the latest issued revision in the write transaction</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why did deleting the row do worse than deduplication alone?</strong> Suppose v2 arrives, then v1, then cancellation, then a retry of v1. Deduplication remembers applying v1. The version check rejected v1 on its first arrival, so there is no receipt for it. Deleting v3 removes the last guard against the retry. Inspect schedule <code>ABCbaca</code>.</p>
+<p><strong>Why can a correct calendar still send the wrong signal?</strong> In 344 cancellation histories, keeping the highest delivered version allowed an outdated change before a newer request reached the calendar. A downstream consumer reacting to every accepted change would see it. A final snapshot hides that exposure. We counted writes, not messages delivered to customers.</p>
+<h2>Explore a history</h2>
+<p>Choose an event order, a final request and a calendar policy. The table reads saved SQLite results. A lost reply means the client will retry that revision. A write decision comes from the destination log.</p>
+<div id="explorer" hidden>
+<label>Event order <select id="path"></select></label>
+<label>Final request <select id="ending"><option value="cancel">Cancel</option><option value="move">Move to 15:00</option></select></label>
+<label>Calendar policy <select id="policy"><option value="delete">Delete on cancellation</option><option value="dedupe">Ignore duplicates</option><option value="arrival">Apply every arrival</option><option value="watermark">Keep highest revision</option><option value="authority">Check latest request</option></select></label>
+<p id="verdict" aria-live="polite"></p>
+<div class="scroll" role="region" aria-label="Recorded steps" tabindex="0"><table class="trace"><thead><tr><th>Step</th><th>Decision</th><th>Calendar</th></tr></thead><tbody id="steps"></tbody></table></div>
+</div>
+<p id="load">The full history explorer needs JavaScript. The downloadable files include every step.</p>
+<script defer src="explore.js"></script>
+
+<h2>What should a team change?</h2>
+<p>For a calendar replica, retain the last accepted version even when the appointment disappears. Keep it through the full replay window and prevent revision reuse. For a reminder or dispatch that must respect a customer's latest request, check the authoritative revision where the effect is committed. If that authority is remote, a read followed by a separate write leaves a race. This experiment assumes one transaction can cover both.</p>
+<p>A release test should deliver the cancellation first, retry the old update after restart and inspect the queue as well as the calendar. Track revived bookings per confirmed cancellation and obsolete notifications per delivery separately. Preserving a version cannot recall an email already sent.</p>
+<h2>Method and scope</h2>
+<p>We enumerated all legal sequences of three ordered requests A, B, C. Each request has one delivery after issue and optionally one retry after the first delivery loses its response. Lowercase a, b, c are deliveries. For example, <code>AaBCcb</code> is the opening example. No request is permanently lost. Retries always carry the original payload.</p>
+<p>There are 15 schedules without retries and 665 with retries. Every schedule runs against five policies and two endings. This produces <strong>6,800 SQLite histories</strong>. These are distinct test cases with deliberately uneven retry coverage. Dividing failures by 680 does not estimate customer risk.</p>
+<p>The exhaustive run serializes transactions in memory. A separate file-backed loopback HTTP test repeats five histories per ending and policy, deliberately closing connections after commit. Its 50 cases overlap the larger study. A second implementation enumerates permutations and checks every decision against an in-memory model.</p>
+<p>The experiment uses a single synthetic booking, trusted increasing revisions and a complete intent ledger. No live agent, provider, clock, network partition, competing customer, capacity rule or notification service is involved. A rejected write is recorded in the trace but gets no successful receipt. A cancellation counts as a write even if no row exists. A stale write applies a revision lower than the one issued at that step. An absent row counts as cancelled.</p>
+<h2>Data and reproduction</h2>
+<p><a href="bookings.jsonl">All SQLite histories</a> · <a href="http-controls.jsonl">HTTP controls</a> · <a href="booking-summary.csv">Summary CSV</a> · <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/booking">Code and data dictionary</a></p>
+<p>From the repository root, using Python 3.12 with SQLite, run the following. The last command uses a local loopback port.</p>
+<pre><code class="language-sh">python -m booking.verify
+python -m booking.study | cmp - docs/bookings.jsonl
+python -m booking.http_probe | cmp - docs/http-controls.jsonl
+</code></pre>
+<p>AI assistance was used in implementation and writing. Independent reproduction is welcome.</p>
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/booking.md">View source</a><a href="citation.bib">Cite the paper</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/LICENSE">MIT license</a></footer>
+</body></html>

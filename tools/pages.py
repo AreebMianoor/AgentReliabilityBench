@@ -61,6 +61,12 @@ render("index.html", "Can an AI agent still write after cancellation?", desc,
             codeRepository=repo, programmingLanguage=["Python","TypeScript"],
             license="https://opensource.org/license/mit", isAccessibleForFree=True))
 pages = [
+    ("booking","research/booking.md","TechArticle","Can a cancelled booking come back?",
+     "Explore 680 event orders across five calendar policies. Compare retries, cancellation records and revision checks."),
+    ("impact","research/impact.md","TechArticle","Customer impact of AI agent failures",
+     "Test booking changes, duplicate orders and repeated voice replies. Estimate rework using your own figures."),
+    ("data","research/data.md","DataCatalog","AI agent reliability datasets",
+     "Search downloadable synthetic traces for agent recovery, voice delivery, retries and booking changes."),
     ("paper", "research/execution-integrity.md", "ScholarlyArticle", "One order, wrong worker",
      "How a cancelled agent can still save an order. A controlled study of ownership checks in OpenAI Agents SDK and Pydantic AI."),
     ("specification", "spec/README.md", "TechArticle", "Agent Execution Integrity Specification v0.1",
@@ -72,9 +78,31 @@ for slug, source, kind, title, description in pages:
     url = site+slug+".html"
     urls.append(url)
     body = markdown.markdown(Path(source).read_text(), extensions=["tables","fenced_code"])
+    if slug=="booking":
+        body = body.replace('<table><thead><tr><th>Step','<table class="trace"><thead><tr><th>Step').replace('</tbody></table></div>','</tbody></table>')
     body = body.replace("<table>",'<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table>').replace("</table>","</table></div>")
     head = meta(kind,url,title,headline=title,description=description,datePublished="2027-01-01",
                 isAccessibleForFree=True, **({"about":"AI agent cancellation and worker ownership", "associatedMedia":dataset["distribution"]} if slug=="paper" else {}))
+    if slug=="data":
+        catalog = json.loads((docs/"catalog.json").read_text())
+        entries = []
+        body += '<label hidden id="search">Search by study or field <input type="search" id="query"></label><p id="matches" aria-live="polite"></p>'
+        for item in catalog:
+            path = item["path"]
+            url_data = (site+path[5:] if path.startswith("docs/") else
+                        "https://raw.githubusercontent.com/AreebMianoor/AgentReliabilityBench/06e4f2120709cbf1ea5e51bd074074fb96d55240/"+path)
+            fields = ", ".join(item["fields"])
+            body += (f'<article><h3><a href="{url_data}">{escape(item["name"])}</a></h3>'
+                     f'<small>{item["records"]:,} records · JSONL · {escape(path)}</small>'
+                     f'<details><summary>Fields and checksum</summary><p>{escape(fields)}</p>'
+                     f'<p>SHA-256 <code>{item["sha256"]}</code></p></details></article>')
+            entries.append({"@type":"Dataset","name":item["name"],"creator":author,
+                            "description":f'{item["records"]} synthetic records. Fields include {fields}.',
+                            "license":"https://opensource.org/license/mit","url":url_data,
+                            "distribution":{"@type":"DataDownload","contentUrl":url_data,
+                                            "encodingFormat":"application/x-ndjson"}})
+        body += '<script defer src="filter.js"></script>'
+        head = meta(kind,url,title,description=description,dataset=entries)
     if slug == "paper":
         head += '<script type="application/ld+json">'+json.dumps(dataset,ensure_ascii=False)+'</script>'
         head += f'<meta name="citation_title" content="{title}"><meta name="citation_author" content="Mianoor, Areeb"><meta name="citation_publication_date" content="2027/01/01"><meta name="citation_public_url" content="{url}">'

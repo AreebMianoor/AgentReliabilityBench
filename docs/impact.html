@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer impact of AI agent failures | AgentReliabilityBench</title>
+<meta name="description" content="Test booking changes, duplicate orders and repeated voice replies. Estimate rework using your own figures.">
+<link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/impact.html">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Customer impact of AI agent failures">
+<meta property="og:description" content="Test booking changes, duplicate orders and repeated voice replies. Estimate rework using your own figures.">
+<meta property="og:url" content="https://areebmianoor.github.io/AgentReliabilityBench/impact.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://areebmianoor.github.io/AgentReliabilityBench/impact.html", "name": "Customer impact of AI agent failures", "author": {"@type": "Person", "name": "Areeb Mianoor", "url": "https://github.com/AreebMianoor"}, "inLanguage": "en", "headline": "Customer impact of AI agent failures", "description": "Test booking changes, duplicate orders and repeated voice replies. Estimate rework using your own figures.", "datePublished": "2027-01-01", "isAccessibleForFree": true}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">AgentReliabilityBench</a>
+<nav aria-label="Main"><a href="data.html">Data</a><a href="booking.html">Bookings</a><a href="impact.html" aria-current="page">Use cases</a><a href="paper.html">Paper</a><a href="specification.html">Spec</a><a href="tools.html">Tools</a><a href="community.html">Contribute</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench">GitHub</a></nav></header>
+<main id="main">
+<h1>Which failures reach customers?</h1>
+<p>A successful tool response tells you what the caller saw. To check what the customer got, compare that response with the record at the destination.</p>
+<h2>Booking and dispatch</h2>
+<p><strong>Customer question</strong> · “I cancelled. Why is the appointment back?”</p>
+<p>A calendar may discard the cancellation when it deletes the row. In our <a href="booking.html">booking study</a>, the calendar that kept the last revision prevented every revival. A stricter check also caught writes made after the customer changed their mind but before the new request arrived.</p>
+<p><strong>Release test</strong> · Replay a delayed update after a cancellation. Check the calendar, then inspect any reminder or dispatch that left the queue. Count unexpected reinstatements separately from outdated messages.</p>
+<h2>Fulfilment and refunds</h2>
+<p><strong>Customer question</strong> · “Why did I get two replacements when the agent confirmed one?”</p>
+<p>A worker died after sending an order. Its replacement checked the destination, found nothing and retried. The original request finished later. In <a href="https://github.com/AreebMianoor/AgentReliabilityBench/tree/main/recovery">90 worker recovery trials</a>, all 20 duplicate outcomes still left the caller with a valid receipt. Looking up the order first failed in all five delayed-commit cases. An atomic receipt prevented duplicates in those five.</p>
+<p><strong>Release test</strong> · Hold the first write, retry, then release the first write. Count destination records per intended replacement. Use the same test structure for a simulated refund. The study did not process money.</p>
+<h2>Voice support</h2>
+<p><strong>Customer question</strong> · “Did the agent repeat itself or place the request twice?”</p>
+<p>In the <a href="./#voice">Pipecat recordings</a>, the receiver got 960 ms of repeated audio after a disconnect. The next turn succeeded in all 60 runs. Monitoring only the next turn would miss the problem. This recording alone says nothing about how many orders were placed.</p>
+<p><strong>Release test</strong> · Pair the audio trace with the order ledger. Count repeated phrases, duplicate effects and interrupted answers separately. <a href="https://github.com/pipecat-ai/pipecat/pull/7754">Review the patch</a>.</p>
+<h2>Support answers and cost</h2>
+<p><strong>Customer question</strong> · “Why do I have to explain the whole request again?”</p>
+<p>In a <a href="paper.html">separate comparison</a>, recovery using a confirmed receipt took 40 scripted model calls across 20 trials. Repeating the full request took 60. Call count alone cannot tell us what a customer paid or how long they waited.</p>
+<p><strong>Release test</strong> · Preserve confirmed receipts. Measure repeated tool calls, completion time and billable tokens per resolved request. For answers based on updated documents, check whether the retriever sees both the edited document and an unchanged sibling. <a href="https://github.com/run-llama/llama_index/pull/25241">LlamaIndex contribution</a>.</p>
+<h2>What is a fix worth?</h2>
+<p>Suppose a team manually confirms 30 revived bookings each month. If each takes 12 minutes to correct, that is six hours of rework. Avoiding half would free three hours. These inputs are illustrative. Use your own audited counts and a measured change from a rollout. No benchmark percentage is a production incident rate.</p>
+<form id="estimate" hidden>
+<label>Confirmed incidents per month <input id="incidents" type="number" min="0" max="100000000" value="30" required></label>
+<label>Minutes of rework per incident <input id="minutes" type="number" min="0" max="10080" step="any" value="12" required></label>
+<label>Reduction assumed (%) <input id="reduction" type="number" min="0" max="100" step="any" value="50" required></label>
+<output id="hours" aria-live="polite"></output>
+</form>
+<script defer src="estimate.js"></script>
+
+<p>This estimates staff time only. Subtract implementation and operating effort before making a business case. Inputs stay on this page.</p>
+<p><a href="data.html">Browse all datasets</a> · <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/UPSTREAM.md">Review the contribution record</a></p>
+</main>
+<footer><a href="https://github.com/AreebMianoor">Areeb Mianoor</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/impact.md">View source</a><a href="citation.bib">Cite the paper</a><a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/LICENSE">MIT license</a></footer>
+</body></html>

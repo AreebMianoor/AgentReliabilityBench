@@ -1,0 +1,289 @@
+[
+  {
+    "name": "Booking changes and cancellations",
+    "path": "docs/bookings.jsonl",
+    "records": 6800,
+    "bytes": 2711842,
+    "sha256": "dadcb8fc6f0aab4bbb636c154b4804f65d77436fb728f03f164045f6b8815c91",
+    "fields": [
+      "ending",
+      "events",
+      "final",
+      "path",
+      "policy",
+      "repeats",
+      "stale",
+      "writes",
+      "wrong"
+    ]
+  },
+  {
+    "name": "Booking HTTP controls",
+    "path": "docs/http-controls.jsonl",
+    "records": 50,
+    "bytes": 18338,
+    "sha256": "c0adb392a5b9b7e8b6812f36857cd0237db7dbb2734ef5d9b56af4c6eb40569b",
+    "fields": [
+      "ending",
+      "events",
+      "final",
+      "path",
+      "policy",
+      "repeats",
+      "stale",
+      "writes",
+      "wrong"
+    ]
+  },
+  {
+    "name": "Two SDKs and seven recovery schedules",
+    "path": "conformance/live.jsonl",
+    "records": 140,
+    "bytes": 29670,
+    "sha256": "30d043efb10681c465f243d7f7536c3b22fcb47355c47779cb1fec4b649b9c81",
+    "fields": [
+      "case",
+      "events",
+      "model_calls",
+      "policy",
+      "rep",
+      "rows",
+      "sdk"
+    ]
+  },
+  {
+    "name": "Worker termination and duplicate orders",
+    "path": "recovery/trials.jsonl",
+    "records": 90,
+    "bytes": 19540,
+    "sha256": "8c1e866b2925acd5df1af24328691b7ac5280e4db8fef4b63b81e3cc722c2760",
+    "fields": [
+      "cut",
+      "effects",
+      "events",
+      "policy",
+      "repeat",
+      "saved"
+    ]
+  },
+  {
+    "name": "PostgreSQL worker races",
+    "path": "workers/workers.jsonl",
+    "records": 125,
+    "bytes": 15885,
+    "sha256": "2d1e3324685fcdfde6d4bec6994969eb529dead0d7c2f8148dddb1f4bc698a8a",
+    "fields": [
+      "case",
+      "committed_epochs",
+      "outcomes",
+      "policy",
+      "repeat"
+    ]
+  },
+  {
+    "name": "Pipecat receiver before patch",
+    "path": "voice/before.jsonl",
+    "records": 30,
+    "bytes": 4995,
+    "sha256": "d240d9de5e4cdf54a3d9f0e696c4118324dd37e8713caf57a0286379677a769d",
+    "fields": [
+      "bytes",
+      "case",
+      "copies",
+      "errors",
+      "followups",
+      "interrupted",
+      "repeat",
+      "requests",
+      "version",
+      "writes"
+    ]
+  },
+  {
+    "name": "Pipecat receiver with patch",
+    "path": "voice/patched.jsonl",
+    "records": 30,
+    "bytes": 5020,
+    "sha256": "755575fbbf8f68db3dbb78c6b2d6429d210001a2996044ff2922077a554abc54",
+    "fields": [
+      "bytes",
+      "case",
+      "copies",
+      "errors",
+      "followups",
+      "interrupted",
+      "repeat",
+      "requests",
+      "version",
+      "writes"
+    ]
+  },
+  {
+    "name": "OpenCode transport deadlines",
+    "path": "transport/observed.jsonl",
+    "records": 12,
+    "bytes": 1533,
+    "sha256": "efbfa590fb4ce6a741b80abcaeaa13af39eb8079ab364399a7f871b6b0ad9fef",
+    "fields": [
+      "elapsed",
+      "name",
+      "observed",
+      "plan",
+      "result",
+      "sends"
+    ]
+  },
+  {
+    "name": "LangGraph cancellation timing",
+    "path": "wave2/boundary.jsonl",
+    "records": 30,
+    "bytes": 2210,
+    "sha256": "0ce60575f46a860439817f844c9e0b50d3da2b954db7cdea2632d6cc008915ad",
+    "fields": [
+      "barrier",
+      "effects",
+      "mode",
+      "pending"
+    ]
+  },
+  {
+    "name": "LangChain attempt limits",
+    "path": "wave2/budget.jsonl",
+    "records": 17,
+    "bytes": 2678,
+    "sha256": "cb8b3d4868c58d54fbc92a2e2c1972cefdb6e86c070d88c3957228f6e522defe",
+    "fields": [
+      "admitted",
+      "async_mode",
+      "attempts",
+      "cap",
+      "contenders",
+      "denied",
+      "kind",
+      "logical",
+      "reverse",
+      "status"
+    ]
+  },
+  {
+    "name": "OpenClaw settlement order",
+    "path": "wave2/coordinator.jsonl",
+    "records": 10,
+    "bytes": 850,
+    "sha256": "a4ee63eba6c0b096256e92032d7c7db5c962cd4e23c3452362c0269c78bd6bd8",
+    "fields": [
+      "calls",
+      "events",
+      "late"
+    ]
+  },
+  {
+    "name": "OpenClaw gateway timing",
+    "path": "wave2/gateway.jsonl",
+    "records": 3,
+    "bytes": 1928,
+    "sha256": "5f193ff4061cf9938e4912bffd268e28782cd082268536dd2531795b395ec463",
+    "fields": [
+      "delay",
+      "events"
+    ]
+  },
+  {
+    "name": "LlamaIndex document membership",
+    "path": "wave2/membership.jsonl",
+    "records": 10,
+    "bytes": 1475,
+    "sha256": "e719b1f2333019fda31a1e1450808b42350ba042086313f8a0615fefba09a58b",
+    "fields": [
+      "foreign_in_index",
+      "mode",
+      "new",
+      "old",
+      "retired",
+      "stage"
+    ]
+  },
+  {
+    "name": "Framework cancellation controls",
+    "path": "wave2/runners.jsonl",
+    "records": 30,
+    "bytes": 3860,
+    "sha256": "00af17b35ab4b39ce49f6310813eb36e1a4b488152fe812ef56c4a71f1945b68",
+    "fields": [
+      "committed",
+      "events",
+      "framework",
+      "phase"
+    ]
+  },
+  {
+    "name": "Abort signal propagation",
+    "path": "claw.jsonl",
+    "records": 15,
+    "bytes": 3613,
+    "sha256": "33fa4891f6427086c032c9c20bb27242f6b89b674974725ffdceb48ee993fafc",
+    "fields": [
+      "events",
+      "mode"
+    ]
+  },
+  {
+    "name": "Model call limits",
+    "path": "cost.jsonl",
+    "records": 6,
+    "bytes": 980,
+    "sha256": "ffd88d20abbec100c40b2a992b6621d58e6e0f4e999cc83780d535f2adfe7884",
+    "fields": [
+      "events",
+      "kind",
+      "last",
+      "limit",
+      "reverse"
+    ]
+  },
+  {
+    "name": "Document refresh and retrieval",
+    "path": "integrity.jsonl",
+    "records": 13,
+    "bytes": 1261,
+    "sha256": "0cb7b063ee434faa85f5697d0fed269cf24708935cdbe8b87c4a774d96d91393",
+    "fields": [
+      "changed",
+      "completed",
+      "cut",
+      "existing",
+      "initial",
+      "keep",
+      "missing_after",
+      "missing_before",
+      "orphan_replies",
+      "rebuilt"
+    ]
+  },
+  {
+    "name": "Graph checkpoint recovery",
+    "path": "repeated.jsonl",
+    "records": 45,
+    "bytes": 6165,
+    "sha256": "0c1b44dd425a1c3b1b8e6e57a9612a4e2eb5d4654b288431221029a7e4712571",
+    "fields": [
+      "log",
+      "missing",
+      "mode",
+      "next",
+      "path",
+      "status"
+    ]
+  },
+  {
+    "name": "Provider fallback attempts",
+    "path": "router.jsonl",
+    "records": 3,
+    "bytes": 171,
+    "sha256": "a21df73a3888c56fd50dd623fc0543a54c8a42a244de94562b42052483a8154a",
+    "fields": [
+      "hits",
+      "retries"
+    ]
+  }
+]
