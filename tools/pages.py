@@ -38,6 +38,7 @@ def render(filename, title, description, body, metadata, source=""):
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="site.css">
+<meta property="og:type" content="{'website' if filename == 'index.html' else 'article'}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">

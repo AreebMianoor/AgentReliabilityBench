@@ -6,6 +6,7 @@
 <meta name="description" content="An AI agent can stop waiting while an order still goes through. Compare 20 controlled handoffs and reproduce the results with two Python SDKs.">
 <link rel="canonical" href="https://areebmianoor.github.io/AgentReliabilityBench/">
 <link rel="stylesheet" href="site.css">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Can an AI agent still write after cancellation?">
 <meta property="og:description" content="An AI agent can stop waiting while an order still goes through. Compare 20 controlled handoffs and reproduce the results with two Python SDKs.">
 <meta property="og:url" content="https://areebmianoor.github.io/AgentReliabilityBench/">
@@ -39,7 +40,7 @@ sh repro/run.sh</code></pre>
 <p>The first run should match all 140 archived trials. The second run removes the ownership check. The verifier should flag ten changed trials. <a href="https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/repro/README.md">See the setup and expected output</a>.</p>
 <p id="reference">To test your own synthetic records, use the <a href="tools.html">command-line tool or GitHub Action</a>. The <a href="specification.html">draft specification</a> defines what a receipt must contain.</p></section>
 <section id="voice"><h2>Can a retry repeat part of a voice reply?</h2>
-<p>In a separate Pipecat test, we cut the connection mid-reply. The listener heard the first 960 milliseconds twice in all five trials. With the proposed change, the phrase played once in each trial.</p>
+<p>In a separate Pipecat test, we cut the connection mid-reply. The recording at the receiving end contained the first 960 milliseconds twice in all five trials. With the proposed change, each recording contained the phrase once.</p>
 <div class="listen"><figure><figcaption>Original · repeated phrase</figcaption><audio controls preload="none" aria-label="Original reply" src="before-partial.wav"></audio></figure>
 <figure><figcaption>Proposed change · one playback</figcaption><audio controls preload="none" aria-label="Reply with proposed change" src="patched-partial.wav"></audio></figure></div>
 <a href="https://github.com/pipecat-ai/pipecat/pull/7754">Review the Pipecat patch</a></section>
